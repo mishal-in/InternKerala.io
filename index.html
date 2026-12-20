@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternKerala — Discover, Compare & Track Internships Across All 14 Districts</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F3EEE8',
+            warmBorder: '#E2DBD2',
+            emeraldTeal: '#17645F',
+            emeraldDark: '#104945',
+            coral: '#FF6845',
+            coralDark: '#E55432',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F3EEE8;
+      color: #1A2B2A;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EEE8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFC6BA;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #17645F;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(23, 100, 95, 0.12);
+      border-color: #17645F;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom range slider styling */
+    input[type="range"] {
+      accent-color: #17645F;
+    }
+    /* Map pin pulse */
+    .map-pin-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #FF6845;
+      opacity: 0.45;
+      animation: pulseRing 2s infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.65; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-alabaster text-[#1A2B2A] pb-20">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-emeraldTeal text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <button onclick="navigate('home')" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center group-hover:bg-coral transition-colors">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="text-left leading-tight">
+            <span class="font-display font-extrabold text-lg tracking-tight block">Intern<span class="text-[#FFD2C7]">Kerala</span></span>
+            <span class="text-[10px] uppercase tracking-widest text-white/75 block -mt-0.5">14 Districts • One Hub</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <button onclick="navigate('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/10">Home</button>
+          <button onclick="navigate('directory')" data-nav="directory" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/10">Explore</button>
+          <button onclick="navigate('compare')" data-nav="compare" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/10 flex items-center gap-1.5">
+            Compare
+            <span id="nav-compare-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-coral text-white text-[11px] font-bold">0</span>
+          </button>
+          <button onclick="navigate('guides')" data-nav="guides" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/10">Guides</button>
+          <button onclick="navigate('shortlist')" data-nav="shortlist" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/10 flex items-center gap-1.5">
+            My Shortlist
+            <span id="nav-shortlist-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-coral text-white text-[11px] font-bold">0</span>
+          </button>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="navigate('submit')" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-coral hover:bg-coralDark text-white text-sm font-semibold shadow-sm transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i> List Your Center
+          </button>
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileNav()" class="lg:hidden p-2 rounded-lg hover:bg-white/10">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden bg-emeraldDark border-t border-white/10 px-4 py-3 space-y-1">
+      <button onclick="navigate('home'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Home</button>
+      <button onclick="navigate('directory'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Explore Directory</button>
+      <button onclick="navigate('compare'); toggleMobileNav();" class="flex w-full items-center justify-between px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">
+        <span>Compare</span>
+        <span id="mobile-compare-badge" class="px-2 py-0.5 rounded-full bg-coral text-white text-xs font-bold">0</span>
+      </button>
+      <button onclick="navigate('guides'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">Guides & Credits</button>
+      <button onclick="navigate('shortlist'); toggleMobileNav();" class="flex w-full items-center justify-between px-3 py-2 rounded-lg text-sm font-medium hover:bg-white/10">
+        <span>My Shortlist</span>
+        <span id="mobile-shortlist-badge" class="px-2 py-0.5 rounded-full bg-coral text-white text-xs font-bold">0</span>
+      </button>
+      <button onclick="navigate('submit'); toggleMobileNav();" class="block w-full text-left px-3 py-2 rounded-lg text-sm font-bold bg-coral text-white mt-2">+ List Your Center</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- ==================== STICKY BOTTOM COMPARE TRAY ==================== -->
+  <div id="compare-tray" class="hidden fixed bottom-0 inset-x-0 z-30 bg-emeraldTeal text-white border-t border-white/15 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-white/80 flex items-center gap-1.5">
+          <i data-lucide="scale" class="w-4 h-4 text-[#FFD2C7]"></i>
+          Compare (<span id="tray-count">0</span>/3):
+        </span>
+        <div id="tray-chips" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="clearCompare()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors">Clear</button>
+        <button onclick="navigate('compare')" class="px-5 py-2 rounded-xl bg-coral hover:bg-coralDark text-white text-xs sm:text-sm font-display font-bold shadow-sm transition-colors">
+          Compare Now →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-emeraldTeal text-white mt-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl">Intern<span class="text-[#FFD2C7]">Kerala</span></span>
+          </div>
+          <p class="text-white/80 text-sm max-w-md leading-relaxed">
+            Kerala's dedicated discovery platform helping BCA, B.Com, B.Tech, BBA, and Diploma students find, compare, and track verified internship centers with transparent stipend, hostel, and food details across all 14 districts.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white/90 mb-3">Top Hubs</h4>
+          <ul class="space-y-2 text-sm text-white/75">
+            <li><button onclick="quickFilterHub('Ernakulam / Kochi')" class="hover:text-white transition-colors">Infopark Kochi</button></li>
+            <li><button onclick="quickFilterHub('Thiruvananthapuram')" class="hover:text-white transition-colors">Technopark Trivandrum</button></li>
+            <li><button onclick="quickFilterHub('Kozhikode')" class="hover:text-white transition-colors">Cyberpark Kozhikode</button></li>
+            <li><button onclick="quickFilterHub('Malappuram')" class="hover:text-white transition-colors">Perintalmanna / Malappuram</button></li>
+            <li><button onclick="quickFilterHub('Thrissur')" class="hover:text-white transition-colors">Thrissur City Hub</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white/90 mb-3">Student Tools</h4>
+          <ul class="space-y-2 text-sm text-white/75">
+            <li><button onclick="navigate('directory')" class="hover:text-white transition-colors">Explore Directory</button></li>
+            <li><button onclick="navigate('compare')" class="hover:text-white transition-colors">Side-by-Side Compare</button></li>
+            <li><button onclick="navigate('guides')" class="hover:text-white transition-colors">University Credit Guides</button></li>
+            <li><button onclick="navigate('shortlist')" class="hover:text-white transition-colors">My Shortlist Tracker</button></li>
+            <li><button onclick="navigate('submit')" class="hover:text-white transition-colors">List Your Center</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/15 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/65 gap-3">
+        <p>© 2026 InternKerala. Built for students across all 14 districts of Kerala.</p>
+        <p>Verified community reviews • Transparent stipend & facility data</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & TOAST ==================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="modal-content" class="bg-white border border-warmBorder rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto fade-in"></div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-20 right-6 z-50 bg-emeraldTeal text-white px-5 py-3 rounded-xl shadow-xl border border-white/15 flex items-center gap-2.5 text-sm font-medium fade-in">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-[#FFD2C7]"></i>
+    <span id="toast-msg">Action completed</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // -------------------- STORAGE KEYS & CONSTANTS --------------------
+    const STORAGE_KEY_CENTERS = 'internkerala_centers_v3';
+    const STORAGE_KEY_SHORTLIST = 'internkerala_shortlist_v1'; // { [id]: { status, notes, updatedAt } }
+    const STORAGE_KEY_COMPARE = 'internkerala_compare_v1';
+
+    const KERALA_DISTRICTS = [
+      'Ernakulam / Kochi',
+      'Thiruvananthapuram',
+      'Kozhikode',
+      'Malappuram',
+      'Thrissur',
+      'Kannur',
+      'Kottayam',
+      'Palakkad',
+      'Kollam',
+      'Alappuzha',
+      'Pathanamthitta',
+      'Idukki',
+      'Wayanad',
+      'Kasaragod'
+    ];
+
+    const ALL_STREAMS = [
+      'BCA / MCA',
+      'B.Com / M.Com',
+      'B.Tech / Engineering',
+      'BBA / MBA',
+      'B.Sc Computer Science',
+      'Diploma',
+      'Arts / Media / Design'
+    ];
+
+    const COMPENSATION_TYPES = [
+      'Paid Stipend',
+      'Unpaid (Free)',
+      'Fee-Based Training + Internship'
+    ];
+
+    const TRACKER_STATUSES = [
+      'Saved',
+      'Enquired on WhatsApp',
+      'Interview Scheduled',
+      'Selected',
+      'Archived'
+    ];
+
+    // Approximate SVG map coordinates (viewBox 0 0 320 560) for Kerala's districts
+    const DISTRICT_COORDS = {
+      'Kasaragod': { x: 85, y: 42 },
+      'Kannur': { x: 108, y: 92 },
+      'Wayanad': { x: 155, y: 120 },
+      'Kozhikode': { x: 118, y: 155 },
+      'Malappuram': { x: 152, y: 205 },
+      'Palakkad': { x: 195, y: 245 },
+      'Thrissur': { x: 148, y: 278 },
+      'Ernakulam / Kochi': { x: 155, y: 332 },
+      'Idukki': { x: 218, y: 348 },
+      'Kottayam': { x: 175, y: 392 },
+      'Alappuzha': { x: 140, y: 412 },
+      'Pathanamthitta': { x: 192, y: 438 },
+      'Kollam': { x: 164, y: 476 },
+      'Thiruvananthapuram': { x: 185, y: 518 }
+    };
+
+    // -------------------- SEED DATA (14 Realistic Kerala Centers) --------------------
+    const DEFAULT_CENTERS = [
+      {
+        id: 'techvista-kochi',
+        name: 'TechVista Solutions',
+        district: 'Ernakulam / Kochi',
+        hub: 'Infopark Phase 2, Kakkanad',
+        address: '4th Floor, Jyothirmaya Building, Infopark Phase 2, Kakkanad, Kochi, Kerala 682042',
+        hours: 'Mon – Fri: 9:30 AM – 6:30 PM',
+        phone: '+91 98470 11234',
+        verified: true,
+        streams: ['BCA / MCA', 'B.Tech / Engineering', 'B.Sc Computer Science'],
+        compensationType: 'Paid Stipend',
+        stipendLabel: '₹10,000–₹15,000/mo',
+        stipendAvg: 12500,
+        stipendMax: 15000,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'PG tie-ups nearby',
+        stayCost: '₹6,500/mo',
+        stayCostNum: 6500,
+        stayDistance: '400m from Infopark Gate 2',
+        foodType: 'Paid cafeteria on-site',
+        foodCost: '₹80–₹120/meal',
+        foodCostNum: 3000,
+        foodDetails: 'Multi-cuisine food court inside campus with veg & non-veg Kerala meals.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate', 'Placement assistance'],
+        universities: ['KTU', 'MG University', 'Calicut University'],
+        rating: 4.8,
+        reviewCount: 56,
+        breakdown: { mentorship: 4.9, facilities: 4.7, culture: 4.8 },
+        overview: 'TechVista Solutions is a fast-growing product engineering firm inside Infopark Kochi. Interns work directly alongside senior engineers on live cloud, React, and Python microservices projects with weekly code reviews and placement opportunities.',
+        tracks: [
+          { role: 'React / MERN Stack Intern', stream: 'BCA / MCA', duration: '3–6 Months', mode: 'On-site', pay: '₹12,000–₹15,000/mo' },
+          { role: 'Python & Django Backend Intern', stream: 'B.Tech / Engineering', duration: '4–6 Months', mode: 'Hybrid', pay: '₹10,000–₹14,000/mo' },
+          { role: 'QA Automation Intern', stream: 'B.Sc Computer Science', duration: '3 Months', mode: 'On-site', pay: '₹10,000/mo' }
+        ],
+        reviews: [
+          { author: 'Fathima N.', stream: 'MCA, CUSAT', rating: 5, date: '2 weeks ago', verifiedFacilities: true, comment: 'Best mentorship I could ask for. Got hands-on experience deploying a React dashboard. PG tie-up in Kakkanad was super safe and affordable.' },
+          { author: 'Rahul Menon', stream: 'B.Tech, Rajagiri', rating: 5, date: '1 month ago', verifiedFacilities: true, comment: 'Stipend is always credited on the 5th. Cafeteria food is good and budget-friendly.' }
+        ],
+        qas: [
+          { question: 'Is the girls PG tie-up safe and within walking distance?', answer: 'Yes! St. Jude Ladies Hostel is a 5-minute walk from Gate 2 with biometric entry and curfew flexibility for late releases.', author: 'Fathima N. (Alumni)', date: '3 weeks ago' },
+          { question: 'Do they allow leave during university semester exams?', answer: 'Yes, you get up to 10 exam leave days with prior notice to your mentor.', author: 'TechVista HR', date: '1 month ago' }
+        ]
+      },
+      {
+        id: 'malabar-fintech-pmna',
+        name: 'Malabar FinTech & Tax Associates',
+        district: 'Malappuram',
+        hub: 'Perintalmanna Town Hub',
+        address: '2nd Floor, City Square Plaza, Hospital Road, Perintalmanna, Malappuram, Kerala 679322',
+        hours: 'Mon – Sat: 9:30 AM – 5:30 PM',
+        phone: '+91 98460 44512',
+        verified: true,
+        streams: ['B.Com / M.Com', 'BBA / MBA'],
+        compensationType: 'Paid Stipend',
+        stipendLabel: '₹5,000–₹8,000/mo',
+        stipendAvg: 6500,
+        stipendMax: 8000,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'Hostel available',
+        stayCost: '₹4,500/mo',
+        stayCostNum: 4500,
+        stayDistance: '250m walk (Separate men/women)',
+        foodType: 'Free lunch & tea',
+        foodCost: 'Free',
+        foodCostNum: 0,
+        foodDetails: 'Homely Kerala lunch and evening tea/snacks provided free for all interns.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate', 'Placement assistance'],
+        universities: ['Calicut University', 'MG University'],
+        rating: 4.7,
+        reviewCount: 38,
+        breakdown: { mentorship: 4.8, facilities: 4.6, culture: 4.7 },
+        overview: 'Leading chartered accounting and GST consultancy in Perintalmanna. Ideal for B.Com, M.Com, and MBA Finance students looking for practical exposure to TallyPrime, GST filing, Zoho Books, and statutory audits.',
+        tracks: [
+          { role: 'TallyPrime & GST Filing Intern', stream: 'B.Com / M.Com', duration: '2–4 Months', mode: 'On-site', pay: '₹5,000–₹6,500/mo' },
+          { role: 'Audit & Financial Modeling Intern', stream: 'BBA / MBA', duration: '3 Months', mode: 'On-site', pay: '₹6,000–₹8,000/mo' }
+        ],
+        reviews: [
+          { author: 'Aisha K.', stream: 'B.Com, MES Mampad', rating: 5, date: '3 weeks ago', verifiedFacilities: true, comment: 'Free homely lunch saves a lot of money! Learned real GST return filing within the first month.' },
+          { author: 'Mohammed Shan', stream: 'M.Com, Calicut Univ.', rating: 4, date: '2 months ago', verifiedFacilities: true, comment: 'Hostel rooms are clean and very close to the office. Mentors are patient and supportive.' }
+        ],
+        qas: [
+          { question: 'Is the completion certificate accepted by Calicut University?', answer: 'Yes, we are a registered CA firm and issue signed project/internship certificates with seal.', author: 'Malabar FinTech Team', date: '2 weeks ago' }
+        ]
+      },
+      {
+        id: 'travancore-digital-tvm',
+        name: 'Travancore Digital Labs',
+        district: 'Thiruvananthapuram',
+        hub: 'Technopark Phase 3, Kazhakkoottam',
+        address: 'Ganga Building, 6th Floor, Technopark Phase 3, Kazhakkoottam, Thiruvananthapuram 695583',
+        hours: 'Mon – Fri: 9:00 AM – 6:00 PM',
+        phone: '+91 94471 22890',
+        verified: true,
+        streams: ['B.Tech / Engineering', 'BCA / MCA', 'B.Sc Computer Science'],
+        compensationType: 'Paid Stipend',
+        stipendLabel: '₹12,000–₹18,000/mo',
+        stipendAvg: 15000,
+        stipendMax: 18000,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'PG tie-ups nearby',
+        stayCost: '₹7,000/mo',
+        stayCostNum: 7000,
+        stayDistance: '600m from Technopark Phase 3',
+        foodType: 'Subsidized canteen',
+        foodCost: '₹50–₹80/meal',
+        foodCostNum: 2000,
+        foodDetails: 'Company-subsidized cafeteria serving breakfast, lunch, and evening snacks.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate', 'Placement assistance'],
+        universities: ['KTU', 'Kerala University', 'MG University'],
+        rating: 4.6,
+        reviewCount: 64,
+        breakdown: { mentorship: 4.6, facilities: 4.8, culture: 4.5 },
+        overview: 'An enterprise AI and full-stack development lab in Technopark offering high-stipend internships for top engineering and computer science talent across Kerala.',
+        tracks: [
+          { role: 'Full-Stack Next.js Intern', stream: 'B.Tech / Engineering', duration: '6 Months', mode: 'Hybrid', pay: '₹15,000–₹18,000/mo' },
+          { role: 'Data Analytics Intern', stream: 'BCA / MCA', duration: '4 Months', mode: 'On-site', pay: '₹12,000/mo' }
+        ],
+        reviews: [
+          { author: 'Arjun Nair', stream: 'B.Tech, CET Trivandrum', rating: 5, date: '10 days ago', verifiedFacilities: true, comment: 'Amazing Technopark campus vibe, strong stipend, and real production commits.' }
+        ],
+        qas: [
+          { question: 'Is hybrid work allowed for final-year B.Tech students?', answer: 'Yes, typically 2 days WFH per week after the first month of onboarding.', author: 'Arjun Nair (Alumni)', date: '2 weeks ago' }
+        ]
+      },
+      {
+        id: 'calicut-cloud-academy',
+        name: 'Calicut Cloud Academy',
+        district: 'Kozhikode',
+        hub: 'Cyberpark, Kozhikode',
+        address: 'Sahya Building, 2nd Floor, UL Cyberpark Road, Kozhikode, Kerala 673016',
+        hours: 'Mon – Sat: 9:30 AM – 5:30 PM',
+        phone: '+91 98950 33110',
+        verified: true,
+        streams: ['BCA / MCA', 'B.Tech / Engineering', 'Diploma'],
+        compensationType: 'Fee-Based Training + Internship',
+        stipendLabel: '',
+        stipendAvg: 0,
+        stipendMax: 0,
+        feeLabel: '₹18,000 one-time fee',
+        feeMonthly: 6000,
+        stayType: 'Hostel available',
+        stayCost: '₹5,000/mo',
+        stayCostNum: 5000,
+        stayDistance: '300m from Cyberpark',
+        foodType: 'Nearby mess/eateries',
+        foodCost: '₹60–₹100/meal',
+        foodCostNum: 2500,
+        foodDetails: 'Multiple affordable Malabar messes and cafes right outside the Cyberpark gate.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate', 'Placement assistance'],
+        universities: ['Calicut University', 'KTU', 'Kannur University'],
+        rating: 4.2,
+        reviewCount: 29,
+        breakdown: { mentorship: 4.3, facilities: 4.2, culture: 4.1 },
+        overview: 'Structured training-plus-internship program focused on AWS Cloud, DevOps, and Flutter mobile development. Transparently charges a one-time lab & mentorship fee covering live cloud sandboxes and project deployment.',
+        tracks: [
+          { role: 'AWS & DevOps Trainee Intern', stream: 'B.Tech / Engineering', duration: '3 Months', mode: 'On-site', pay: '₹18,000 fee' },
+          { role: 'Flutter App Dev Intern', stream: 'BCA / MCA', duration: '3 Months', mode: 'On-site', pay: '₹18,000 fee' }
+        ],
+        reviews: [
+          { author: 'Sneha P.', stream: 'BCA, Providence College', rating: 4, date: '1 month ago', verifiedFacilities: true, comment: 'Clear upfront fee structure. AWS sandbox labs were very helpful for building my portfolio.' }
+        ],
+        qas: [
+          { question: 'Can the ₹18,000 fee be paid in installments?', answer: 'Yes, two equal installments of ₹9,000 are accepted.', author: 'Admissions Team', date: '1 month ago' }
+        ]
+      },
+      {
+        id: 'thrissur-creative-studio',
+        name: 'Thrissur Creative Studio & Media Hub',
+        district: 'Thrissur',
+        hub: 'Round South, Thrissur',
+        address: '3rd Floor, Heritage Arcade, Round South, Thrissur, Kerala 680001',
+        hours: 'Mon – Fri: 10:00 AM – 6:00 PM',
+        phone: '+91 97450 88221',
+        verified: false,
+        streams: ['Arts / Media / Design', 'BBA / MBA'],
+        compensationType: 'Unpaid (Free)',
+        stipendLabel: 'Unpaid (Free)',
+        stipendAvg: 0,
+        stipendMax: 0,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'No stay provided',
+        stayCost: 'N/A',
+        stayCostNum: 0,
+        stayDistance: 'Central town location',
+        foodType: 'Nearby mess/eateries',
+        foodCost: '₹70–₹110/meal',
+        foodCostNum: 2500,
+        foodDetails: 'Close to Swaraj Round cafes and traditional Kerala lunch spots.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate'],
+        universities: ['Calicut University'],
+        rating: 4.5,
+        reviewCount: 21,
+        breakdown: { mentorship: 4.7, facilities: 4.2, culture: 4.8 },
+        overview: 'Boutique branding, UI/UX design, and digital storytelling studio in the heart of Thrissur. Great for portfolio building with real Kerala brands.',
+        tracks: [
+          { role: 'UI/UX & Figma Design Intern', stream: 'Arts / Media / Design', duration: '2–3 Months', mode: 'Hybrid', pay: 'Unpaid (Free)' },
+          { role: 'Social Media & Content Intern', stream: 'BBA / MBA', duration: '2 Months', mode: 'Hybrid', pay: 'Unpaid (Free)' }
+        ],
+        reviews: [
+          { author: 'Meera Dev', stream: 'BA Multimedia', rating: 5, date: '3 weeks ago', verifiedFacilities: true, comment: 'Zero fees and super creative team. Built 3 live client brand books for my portfolio.' }
+        ],
+        qas: []
+      },
+      {
+        id: 'kochi-commerce-audit',
+        name: 'Kochi Commerce & Audit Hub',
+        district: 'Ernakulam / Kochi',
+        hub: 'MG Road, Ernakulam',
+        address: '5th Floor, Emerald Tower, MG Road, Ernakulam, Kochi, Kerala 682016',
+        hours: 'Mon – Sat: 9:30 AM – 5:30 PM',
+        phone: '+91 94460 77812',
+        verified: true,
+        streams: ['B.Com / M.Com', 'BBA / MBA'],
+        compensationType: 'Paid Stipend',
+        stipendLabel: '₹6,000–₹9,000/mo',
+        stipendAvg: 7500,
+        stipendMax: 9000,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'PG tie-ups nearby',
+        stayCost: '₹6,000/mo',
+        stayCostNum: 6000,
+        stayDistance: '500m from MG Road Metro',
+        foodType: 'Paid cafeteria on-site',
+        foodCost: '₹70–₹110/meal',
+        foodCostNum: 2500,
+        foodDetails: 'Clean in-house pantry and subsidized lunch partner.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate', 'Placement assistance'],
+        universities: ['MG University', 'Calicut University'],
+        rating: 4.4,
+        reviewCount: 33,
+        breakdown: { mentorship: 4.5, facilities: 4.3, culture: 4.4 },
+        overview: 'Specialized corporate tax, SAP FICO, and business operations hub on MG Road with direct Metro access.',
+        tracks: [
+          { role: 'Accounting & SAP Intern', stream: 'B.Com / M.Com', duration: '3 Months', mode: 'On-site', pay: '₹6,000–₹9,000/mo' },
+          { role: 'HR & Operations Intern', stream: 'BBA / MBA', duration: '2–3 Months', mode: 'On-site', pay: '₹6,000/mo' }
+        ],
+        reviews: [
+          { author: 'Vishnu Raj', stream: 'B.Com, Sacred Heart', rating: 4, date: '1 month ago', verifiedFacilities: true, comment: 'Convenient Metro location and practical exposure to corporate audits.' }
+        ],
+        qas: []
+      },
+      {
+        id: 'north-malabar-ai',
+        name: 'North Malabar AI & Robotics',
+        district: 'Kannur',
+        hub: 'Thavakkara Tech Center, Kannur',
+        address: 'Innovation Block, Near Collectorate, Thavakkara, Kannur, Kerala 670002',
+        hours: 'Mon – Sat: 9:30 AM – 5:00 PM',
+        phone: '+91 99470 55432',
+        verified: true,
+        streams: ['B.Tech / Engineering', 'Diploma', 'B.Sc Computer Science'],
+        compensationType: 'Fee-Based Training + Internship',
+        stipendLabel: '',
+        stipendAvg: 0,
+        stipendMax: 0,
+        feeLabel: '₹15,000 one-time fee',
+        feeMonthly: 5000,
+        stayType: 'Hostel available',
+        stayCost: '₹4,200/mo',
+        stayCostNum: 4200,
+        stayDistance: '200m from lab',
+        foodType: 'Free snacks & mess tie-up',
+        foodCost: '₹60/meal (Snacks free)',
+        foodCostNum: 1800,
+        foodDetails: 'Evening tea and snacks provided free; affordable Kannur mess next door.',
+        perks: ['Wi-Fi', 'Certificate', 'Placement assistance'],
+        universities: ['KTU', 'Kannur University'],
+        rating: 4.1,
+        reviewCount: 19,
+        breakdown: { mentorship: 4.2, facilities: 4.0, culture: 4.1 },
+        overview: 'Hands-on IoT, Arduino/ESP32, and Computer Vision hardware-software internship lab in Kannur.',
+        tracks: [
+          { role: 'IoT & Embedded Systems Intern', stream: 'Diploma', duration: '2–3 Months', mode: 'On-site', pay: '₹15,000 fee' },
+          { role: 'AI / OpenCV Project Intern', stream: 'B.Tech / Engineering', duration: '3 Months', mode: 'On-site', pay: '₹15,000 fee' }
+        ],
+        reviews: [
+          { author: 'Jithin M.', stream: 'Diploma ECE', rating: 4, date: '2 months ago', verifiedFacilities: true, comment: 'Great hardware kits available in the lab. Hostel is budget-friendly.' }
+        ],
+        qas: []
+      },
+      {
+        id: 'kottayam-agri-erp',
+        name: 'Kottayam Agri-Business & ERP Solutions',
+        district: 'Kottayam',
+        hub: 'Baker Junction Hub',
+        address: '1st Floor, CMS Plaza, Baker Junction, Kottayam, Kerala 686001',
+        hours: 'Mon – Fri: 9:30 AM – 5:30 PM',
+        phone: '+91 94950 11220',
+        verified: false,
+        streams: ['B.Com / M.Com', 'BBA / MBA', 'BCA / MCA'],
+        compensationType: 'Unpaid (Free)',
+        stipendLabel: 'Unpaid (Free)',
+        stipendAvg: 0,
+        stipendMax: 0,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'PG tie-ups nearby',
+        stayCost: '₹4,800/mo',
+        stayCostNum: 4800,
+        stayDistance: '350m from Baker Junction',
+        foodType: 'Free lunch & tea',
+        foodCost: 'Free',
+        foodCostNum: 0,
+        foodDetails: 'Complimentary traditional Kerala lunch provided daily to all interns.',
+        perks: ['Wi-Fi', 'Certificate', 'Placement assistance'],
+        universities: ['MG University'],
+        rating: 4.3,
+        reviewCount: 24,
+        breakdown: { mentorship: 4.4, facilities: 4.2, culture: 4.3 },
+        overview: 'Focused on supply-chain ERP software and spice/rubber export accounting in Kottayam. Free internship with daily complimentary lunch.',
+        tracks: [
+          { role: 'ERP Implementation Intern', stream: 'BCA / MCA', duration: '3 Months', mode: 'On-site', pay: 'Unpaid (Free)' },
+          { role: 'Export Accounting Intern', stream: 'B.Com / M.Com', duration: '2 Months', mode: 'On-site', pay: 'Unpaid (Free)' }
+        ],
+        reviews: [
+          { author: 'Anjali George', stream: 'BBA, BCM College', rating: 4, date: '1 month ago', verifiedFacilities: true, comment: 'Very supportive team and free lunch is a big bonus for students.' }
+        ],
+        qas: []
+      },
+      {
+        id: 'greenleaf-pmna',
+        name: 'GreenLeaf Software Park',
+        district: 'Malappuram',
+        hub: 'Bypass Road, Perintalmanna',
+        address: 'GreenLeaf Tech Tower, Bypass Road, Perintalmanna, Malappuram, Kerala 679322',
+        hours: 'Mon – Fri: 9:30 AM – 6:00 PM',
+        phone: '+91 98477 66543',
+        verified: true,
+        streams: ['BCA / MCA', 'B.Sc Computer Science', 'Diploma'],
+        compensationType: 'Paid Stipend',
+        stipendLabel: '₹7,000–₹10,000/mo',
+        stipendAvg: 8500,
+        stipendMax: 10000,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'Hostel available',
+        stayCost: '₹4,000/mo',
+        stayCostNum: 4000,
+        stayDistance: 'On-campus student residence',
+        foodType: 'Free lunch & tea',
+        foodCost: 'Free',
+        foodCostNum: 0,
+        foodDetails: 'Free healthy lunch, unlimited tea/coffee, and Wi-Fi campus.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate', 'Placement assistance'],
+        universities: ['Calicut University', 'KTU'],
+        rating: 4.6,
+        reviewCount: 41,
+        breakdown: { mentorship: 4.7, facilities: 4.6, culture: 4.6 },
+        overview: 'Modern eco-friendly software development park in Perintalmanna providing paid internships in web development, mobile apps, and UI engineering with on-campus hostel and free lunch.',
+        tracks: [
+          { role: 'Frontend Vue / React Intern', stream: 'BCA / MCA', duration: '3–6 Months', mode: 'On-site', pay: '₹7,500–₹10,000/mo' },
+          { role: 'Mobile App Tester Intern', stream: 'B.Sc Computer Science', duration: '3 Months', mode: 'On-site', pay: '₹7,000/mo' }
+        ],
+        reviews: [
+          { author: 'Salman Faris', stream: 'BCA, Al Shifa College', rating: 5, date: '1 week ago', verifiedFacilities: true, comment: 'Feels like a mini Infopark right in Perintalmanna. Stipend + free lunch + clean hostel!' }
+        ],
+        qas: [
+          { question: 'Is the hostel available for short 2-month internships?', answer: 'Yes, monthly hostel stays are available with no long-term lock-in.', author: 'GreenLeaf Admin', date: '1 week ago' }
+        ]
+      },
+      {
+        id: 'padmanabha-analytics-tvm',
+        name: 'Padmanabha Analytics & Consulting',
+        district: 'Thiruvananthapuram',
+        hub: 'Technopark Phase 1, Kazhakkoottam',
+        address: 'Bhavani Building, 3rd Floor, Technopark Phase 1, Thiruvananthapuram 695581',
+        hours: 'Mon – Fri: 9:30 AM – 6:30 PM',
+        phone: '+91 94470 99811',
+        verified: true,
+        streams: ['BBA / MBA', 'B.Com / M.Com', 'B.Tech / Engineering'],
+        compensationType: 'Paid Stipend',
+        stipendLabel: '₹9,000–₹14,000/mo',
+        stipendAvg: 11500,
+        stipendMax: 14000,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'No stay provided',
+        stayCost: 'N/A',
+        stayCostNum: 0,
+        stayDistance: 'Near Kazhakkoottam Railway Station',
+        foodType: 'Paid cafeteria on-site',
+        foodCost: '₹70–₹130/meal',
+        foodCostNum: 3000,
+        foodDetails: 'Technopark Phase 1 food court with diverse Kerala and North Indian options.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate', 'Placement assistance'],
+        universities: ['Kerala University', 'KTU', 'MG University'],
+        rating: 4.5,
+        reviewCount: 47,
+        breakdown: { mentorship: 4.5, facilities: 4.6, culture: 4.4 },
+        overview: 'Data consulting and Power BI/Tableau analytics firm serving global retail and healthcare clients from Technopark.',
+        tracks: [
+          { role: 'Business Analyst Intern', stream: 'BBA / MBA', duration: '3–6 Months', mode: 'Hybrid', pay: '₹10,000–₹14,000/mo' },
+          { role: 'SQL & Power BI Intern', stream: 'B.Com / M.Com', duration: '3 Months', mode: 'On-site', pay: '₹9,000/mo' }
+        ],
+        reviews: [
+          { author: 'Divya S.', stream: 'MBA, IMK Trivandrum', rating: 5, date: '2 weeks ago', verifiedFacilities: true, comment: 'Great exposure to Power BI dashboards and client presentations.' }
+        ],
+        qas: []
+      },
+      // ---- 4 DEDICATED UNPAID (FREE) CENTERS ----
+      {
+        id: 'malabar-opensource-kozhikode',
+        name: 'Malabar Open Source Collective',
+        district: 'Kozhikode',
+        hub: 'Cyberpark Area, Kozhikode',
+        address: '2nd Floor, Community Innovation Space, Near UL Cyberpark, Kozhikode, Kerala 673016',
+        hours: 'Mon – Fri: 10:00 AM – 6:00 PM',
+        phone: '+91 98472 33091',
+        verified: true,
+        streams: ['BCA / MCA', 'B.Sc Computer Science', 'B.Tech / Engineering'],
+        compensationType: 'Unpaid (Free)',
+        stipendLabel: 'Unpaid (Free)',
+        stipendAvg: 0,
+        stipendMax: 0,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'PG tie-ups nearby',
+        stayCost: '₹4,500/mo',
+        stayCostNum: 4500,
+        stayDistance: '350m from Cyberpark main road',
+        foodType: 'Nearby mess/eateries',
+        foodCost: '₹60–₹90/meal',
+        foodCostNum: 2200,
+        foodDetails: 'Several budget-friendly Malabar messes and student eateries within 200m.',
+        perks: ['Wi-Fi', 'Certificate', 'Placement assistance'],
+        universities: ['Calicut University', 'KTU', 'Kannur University'],
+        rating: 4.5,
+        reviewCount: 29,
+        breakdown: { mentorship: 4.7, facilities: 4.3, culture: 4.6 },
+        overview: 'Non-profit open-source engineering collective welcoming students to contribute to real public-interest Python/Django, Linux, and documentation repositories. Completely free with ₹0 stipend and ₹0 training fee.',
+        tracks: [
+          { role: 'Open Source Python/Django Contributor', stream: 'BCA / MCA', duration: '2–4 Months', mode: 'Hybrid', pay: 'Unpaid (Free)' },
+          { role: 'Linux & DevOps Intern', stream: 'B.Tech / Engineering', duration: '3 Months', mode: 'On-site', pay: 'Unpaid (Free)' },
+          { role: 'Technical Documentation Intern', stream: 'B.Sc Computer Science', duration: '2 Months', mode: 'Hybrid', pay: 'Unpaid (Free)' }
+        ],
+        reviews: [
+          { author: 'Nihal K.', stream: 'B.Tech, NIT Calicut', rating: 5, date: '1 week ago', verifiedFacilities: true, comment: 'No fees, great code reviews, and my first merged PRs on live open-source projects.' },
+          { author: 'Riya Thomas', stream: 'BCA, Farook College', rating: 4, date: '3 weeks ago', verifiedFacilities: true, comment: 'Very welcoming community for beginners. Nearby PG and mess options are affordable.' }
+        ],
+        qas: [
+          { question: 'Do beginners with zero Git experience get accepted?', answer: 'Yes, we run a 3-day Git & Linux bootcamp during week 1 completely free.', author: 'MOSC Maintainer', date: '10 days ago' }
+        ]
+      },
+      {
+        id: 'kerala-rural-civic-pmna',
+        name: 'Kerala Rural Tech & Civic Lab',
+        district: 'Malappuram',
+        hub: 'Perintalmanna Town',
+        address: 'Civic Innovation Center, Pattambi Road, Perintalmanna, Malappuram, Kerala 679322',
+        hours: 'Mon – Sat: 9:30 AM – 5:00 PM',
+        phone: '+91 94462 71045',
+        verified: true,
+        streams: ['BCA / MCA', 'B.Com / M.Com', 'BBA / MBA', 'Arts / Media / Design'],
+        compensationType: 'Unpaid (Free)',
+        stipendLabel: 'Unpaid (Free)',
+        stipendAvg: 0,
+        stipendMax: 0,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'Hostel available',
+        stayCost: '₹3,500/mo',
+        stayCostNum: 3500,
+        stayDistance: '200m walk from center',
+        foodType: 'Free lunch/snacks',
+        foodCost: 'Free',
+        foodCostNum: 0,
+        foodDetails: 'Free community lunch and evening tea/snacks provided to all interns.',
+        perks: ['Wi-Fi', 'Certificate', 'Placement assistance'],
+        universities: ['Calicut University', 'MG University'],
+        rating: 4.4,
+        reviewCount: 21,
+        breakdown: { mentorship: 4.5, facilities: 4.3, culture: 4.5 },
+        overview: 'Social-impact innovation lab in Perintalmanna partnering with local panchayats, NGOs, and cooperatives on digital literacy, civic data, and transparent Tally accounting. Zero fees charged.',
+        tracks: [
+          { role: 'Social Impact Data Intern', stream: 'BCA / MCA', duration: '2–3 Months', mode: 'On-site', pay: 'Unpaid (Free)' },
+          { role: 'Community Digital Literacy Intern', stream: 'Arts / Media / Design', duration: '2 Months', mode: 'On-site', pay: 'Unpaid (Free)' },
+          { role: 'NGO Accounting & Tally Intern', stream: 'B.Com / M.Com', duration: '2–4 Months', mode: 'On-site', pay: 'Unpaid (Free)' }
+        ],
+        reviews: [
+          { author: 'Farsana P.', stream: 'B.Com, MES Kalladi', rating: 5, date: '2 weeks ago', verifiedFacilities: true, comment: 'Free lunch and super affordable hostel. Learned real NGO accounting and Tally reporting.' }
+        ],
+        qas: []
+      },
+      {
+        id: 'travancore-heritage-media-tvm',
+        name: 'Travancore Heritage Media Studio',
+        district: 'Thiruvananthapuram',
+        hub: 'Near Technopark, Kazhakkoottam',
+        address: 'Studio 4, Kulathoor Road, Kazhakkoottam, Thiruvananthapuram, Kerala 695582',
+        hours: 'Mon – Fri: 10:00 AM – 6:00 PM',
+        phone: '+91 98951 60422',
+        verified: false,
+        streams: ['Arts / Media / Design', 'BBA / MBA'],
+        compensationType: 'Unpaid (Free)',
+        stipendLabel: 'Unpaid (Free)',
+        stipendAvg: 0,
+        stipendMax: 0,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'PG tie-ups nearby',
+        stayCost: '₹5,000/mo',
+        stayCostNum: 5000,
+        stayDistance: '450m from Kazhakkoottam Jn',
+        foodType: 'Paid cafeteria on-site',
+        foodCost: '₹65–₹100/meal',
+        foodCostNum: 2500,
+        foodDetails: 'Clean studio cafeteria serving affordable Kerala meals and coffee.',
+        perks: ['Wi-Fi', 'AC workspace', 'Certificate'],
+        universities: ['Kerala University', 'MG University'],
+        rating: 4.3,
+        reviewCount: 18,
+        breakdown: { mentorship: 4.4, facilities: 4.2, culture: 4.4 },
+        overview: 'Independent documentary, digital media, and UI/UX research studio near Technopark. Ideal for students building creative portfolios in video editing, reels, and storytelling without paying any fee.',
+        tracks: [
+          { role: 'Video Editing & Reels Intern', stream: 'Arts / Media / Design', duration: '2–3 Months', mode: 'On-site', pay: 'Unpaid (Free)' },
+          { role: 'UI/UX Research Intern', stream: 'Arts / Media / Design', duration: '3 Months', mode: 'Hybrid', pay: 'Unpaid (Free)' },
+          { role: 'Content & Journalism Intern', stream: 'BBA / MBA', duration: '2 Months', mode: 'Hybrid', pay: 'Unpaid (Free)' }
+        ],
+        reviews: [
+          { author: 'Gokul S.', stream: 'BA Mass Comm', rating: 4, date: '1 month ago', verifiedFacilities: true, comment: 'Friendly directors and real studio editing gear. Cafeteria food is neat and reasonably priced.' }
+        ],
+        qas: []
+      },
+      {
+        id: 'kochi-civic-finance-ekm',
+        name: 'Kochi Civic Finance & Cooperative Forum',
+        district: 'Ernakulam / Kochi',
+        hub: 'Kaloor, Ernakulam',
+        address: '3rd Floor, Sahakarana Bhavan Annex, Kaloor, Kochi, Kerala 682017',
+        hours: 'Mon – Fri: 9:30 AM – 5:30 PM',
+        phone: '+91 94474 51980',
+        verified: false,
+        streams: ['B.Com / M.Com', 'BBA / MBA'],
+        compensationType: 'Unpaid (Free)',
+        stipendLabel: 'Unpaid (Free)',
+        stipendAvg: 0,
+        stipendMax: 0,
+        feeLabel: '',
+        feeMonthly: 0,
+        stayType: 'No stay provided',
+        stayCost: 'N/A',
+        stayCostNum: 0,
+        stayDistance: '250m from Kaloor Metro Station',
+        foodType: 'Nearby mess/eateries',
+        foodCost: '₹70–₹110/meal',
+        foodCostNum: 2500,
+        foodDetails: 'Dozens of Kerala lunch spots and bakeries within walking distance.',
+        perks: ['Wi-Fi', 'Certificate', 'Placement assistance'],
+        universities: ['MG University', 'Calicut University'],
+        rating: 4.2,
+        reviewCount: 16,
+        breakdown: { mentorship: 4.3, facilities: 4.0, culture: 4.3 },
+        overview: 'Non-profit cooperative finance forum in Kochi offering practical unpaid internships in cooperative auditing, compliance, and financial literacy research.',
+        tracks: [
+          { role: 'Cooperative Audit Intern', stream: 'B.Com / M.Com', duration: '2–3 Months', mode: 'On-site', pay: 'Unpaid (Free)' },
+          { role: 'Financial Literacy Research Intern', stream: 'BBA / MBA', duration: '2 Months', mode: 'Hybrid', pay: 'Unpaid (Free)' }
+        ],
+        reviews: [
+          { author: 'Athira V.', stream: 'M.Com, St. Teresa’s', rating: 4, date: '3 weeks ago', verifiedFacilities: true, comment: 'Very easy Metro commute. Learned practical cooperative society audit procedures.' }
+        ],
+        qas: []
+      }
+    ];
+
+    // -------------------- APPLICATION STATE --------------------
+    let state = {
+      view: 'home', // 'home' | 'directory' | 'detail' | 'compare' | 'guides' | 'shortlist' | 'submit'
+      selectedCenterId: null,
+      detailTab: 'overview', // 'overview' | 'cost' | 'reviews' | 'qa'
+      activeHubGuide: 'kochi', // 'kochi' | 'tvm' | 'kozhikode'
+      selectedMapDistrict: null,
+      centers: [],
+      shortlist: {}, // { [centerId]: { status: 'Saved', notes: '', updatedAt: '' } }
+      compareIds: [],
+      viewMode: 'grid', // 'grid' | 'list' | 'map'
+      sortBy: 'rating',
+      mobileFilterOpen: false,
+      costCalc: {
+        stipend: 0,
+        feeMonthly: 0,
+        stayRent: 0,
+        foodCost: 0,
+        commute: 800
+      },
+      filters: {
+        search: '',
+        district: 'ALL',
+        streams: [],
+        compensation: 'ALL',
+        facilities: [],
+        minRating: 0,
+        verifiedOnly: false
+      },
+      submitStep: 1,
+      submitDraft: {
+        name: '',
+        district: 'Ernakulam / Kochi',
+        hub: '',
+        address: '',
+        phone: '',
+        hours: 'Mon – Fri: 9:30 AM – 6:00 PM',
+        overview: '',
+        streams: ['BCA / MCA'],
+        compensationType: 'Paid Stipend',
+        stipendLabel: '₹8,000–₹12,000/mo',
+        feeLabel: '',
+        stayType: 'Hostel available',
+        stayCost: '₹4,500/mo',
+        stayDistance: '300m away',
+        foodType: 'Free lunch & tea',
+        foodCost: 'Free',
+        perks: ['Wi-Fi', 'Certificate'],
+        trackRole: 'Software / Business Intern',
+        trackStream: 'BCA / MCA',
+        trackDuration: '3 Months',
+        trackMode: 'On-site'
+      }
+    };
+
+    // -------------------- PERSISTENCE --------------------
+    function loadData() {
+      try {
+        const storedCenters = localStorage.getItem(STORAGE_KEY_CENTERS);
+        state.centers = storedCenters ? JSON.parse(storedCenters) : DEFAULT_CENTERS;
+        const storedShortlist = localStorage.getItem(STORAGE_KEY_SHORTLIST);
+        state.shortlist = storedShortlist ? JSON.parse(storedShortlist) : {};
+        const storedCompare = localStorage.getItem(STORAGE_KEY_COMPARE);
+        state.compareIds = storedCompare ? JSON.parse(storedCompare) : [];
+      } catch (e) {
+        state.centers = DEFAULT_CENTERS;
+        state.shortlist = {};
+        state.compareIds = [];
+      }
+      updateBadgesAndTray();
+    }
+
+    function saveCenters() {
+      try { localStorage.setItem(STORAGE_KEY_CENTERS, JSON.stringify(state.centers)); } catch (e) {}
+    }
+
+    function saveShortlist() {
+      try { localStorage.setItem(STORAGE_KEY_SHORTLIST, JSON.stringify(state.shortlist)); } catch (e) {}
+    }
+
+    function saveCompare() {
+      try { localStorage.setItem(STORAGE_KEY_COMPARE, JSON.stringify(state.compareIds)); } catch (e) {}
+    }
+
+    function toggleSave(centerId, event) {
+      if (event) event.stopPropagation();
+      if (state.shortlist[centerId]) {
+        delete state.shortlist[centerId];
+        showToast('Removed from My Shortlist');
+      } else {
+        state.shortlist[centerId] = {
+          status: 'Saved',
+          notes: '',
+          updatedAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+        };
+        showToast('Added to My Shortlist');
+      }
+      saveShortlist();
+      updateBadgesAndTray();
+      render();
+    }
+
+    function toggleCompare(centerId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.compareIds.indexOf(centerId);
+      if (idx > -1) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) {
+          showToast('You can compare up to 3 centers at a time');
+          return;
+        }
+        state.compareIds.push(centerId);
+      }
+      saveCompare();
+      updateBadgesAndTray();
+      render();
+    }
+
+    function clearCompare() {
+      state.compareIds = [];
+      saveCompare();
+      updateBadgesAndTray();
+      render();
+    }
+
+    function updateBadgesAndTray() {
+      const shortlistCount = Object.keys(state.shortlist).length;
+      const compareCount = state.compareIds.length;
+
+      ['nav-shortlist-badge', 'mobile-shortlist-badge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = shortlistCount;
+      });
+      ['nav-compare-badge', 'mobile-compare-badge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = compareCount;
+      });
+
+      const tray = document.getElementById('compare-tray');
+      const trayCount = document.getElementById('tray-count');
+      const trayChips = document.getElementById('tray-chips');
+
+      if (!tray) return;
+      if (compareCount > 0 && state.view !== 'compare') {
+        tray.classList.remove('hidden');
+        trayCount.textContent = compareCount;
+        trayChips.innerHTML = state.compareIds.map(id => {
+          const c = state.centers.find(x => x.id === id);
+          if (!c) return '';
+          return `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-white text-xs font-medium">
+              ${c.name.length > 22 ? c.name.slice(0, 22) + '…' : c.name}
+              <button onclick="toggleCompare('${c.id}', event)" class="hover:text-[#FFD2C7] font-bold ml-0.5">&times;</button>
+            </span>
+          `;
+        }).join('');
+      } else {
+        tray.classList.add('hidden');
+      }
+    }
+
+    // -------------------- NAVIGATION & HELPERS --------------------
+    function navigate(view, centerId = null, tab = 'overview') {
+      state.view = view;
+      if (centerId) {
+        state.selectedCenterId = centerId;
+        state.detailTab = tab;
+        const c = state.centers.find(x => x.id === centerId);
+        if (c) {
+          state.costCalc = {
+            stipend: c.stipendAvg || 0,
+            feeMonthly: c.feeMonthly || 0,
+            stayRent: c.stayCostNum || 0,
+            foodCost: c.foodCostNum || 0,
+            commute: 800
+          };
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateBadgesAndTray();
+      render();
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    function resetFilters() {
+      state.filters = {
+        search: '',
+        district: 'ALL',
+        streams: [],
+        compensation: 'ALL',
+        facilities: [],
+        minRating: 0,
+        verifiedOnly: false
+      };
+    }
+
+    function quickFilterHub(district) {
+      resetFilters();
+      state.filters.district = district;
+      navigate('directory');
+    }
+
+    function quickFilterStream(stream) {
+      resetFilters();
+      state.filters.streams = [stream];
+      navigate('directory');
+    }
+
+    function quickFilterPaid() {
+      resetFilters();
+      state.filters.compensation = 'Paid Stipend';
+      navigate('directory');
+    }
+
+    function quickFilterUnpaid() {
+      resetFilters();
+      state.filters.compensation = 'Unpaid (Free)';
+      navigate('directory');
+    }
+
+    function quickFilterStay() {
+      resetFilters();
+      state.filters.facilities = ['stay'];
+      navigate('directory');
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const input = document.getElementById('hero-search-input');
+      resetFilters();
+      state.filters.search = input ? input.value.trim() : '';
+      navigate('directory');
+    }
+
+    function getFilteredCenters() {
+      let list = [...state.centers];
+      const f = state.filters;
+
+      if (f.search) {
+        const q = f.search.toLowerCase();
+        list = list.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.district.toLowerCase().includes(q) ||
+          c.hub.toLowerCase().includes(q) ||
+          c.streams.some(s => s.toLowerCase().includes(q)) ||
+          c.tracks.some(t => t.role.toLowerCase().includes(q))
+        );
+      }
+      if (f.district !== 'ALL') list = list.filter(c => c.district === f.district);
+      if (f.verifiedOnly) list = list.filter(c => c.verified);
+      if (f.streams.length > 0) list = list.filter(c => f.streams.some(s => c.streams.includes(s)));
+      if (f.compensation !== 'ALL') list = list.filter(c => c.compensationType === f.compensation);
+      if (f.minRating > 0) list = list.filter(c => c.rating >= f.minRating);
+      if (f.facilities.length > 0) {
+        list = list.filter(c => f.facilities.every(fac => {
+          if (fac === 'stay') return c.stayType === 'Hostel available' || c.stayType === 'PG tie-ups nearby';
+          if (fac === 'hostel') return c.stayType === 'Hostel available';
+          if (fac === 'freeFood') return c.foodType.toLowerCase().includes('free');
+          if (fac === 'cafeteria') return c.foodType.toLowerCase().includes('cafeteria') || c.foodType.toLowerCase().includes('canteen');
+          if (fac === 'wifi') return c.perks.includes('Wi-Fi');
+          if (fac === 'placement') return c.perks.includes('Placement assistance');
+          return true;
+        }));
+      }
+
+      if (state.sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else if (state.sortBy === 'stipend') list.sort((a, b) => (b.stipendMax || 0) - (a.stipendMax || 0));
+      else if (state.sortBy === 'reviews') list.sort((a, b) => b.reviewCount - a.reviewCount);
+      return list;
+    }
+
+    // -------------------- SHARED UI RENDERERS --------------------
+    function renderVerifiedBadge(c) {
+      if (!c.verified) return '';
+      return `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emeraldTeal text-white text-[10px] font-bold uppercase tracking-wide" title="Physical address confirmed, transparent fee/stipend, 5+ verified reviews">
+          <i data-lucide="shield-check" class="w-3 h-3"></i> Verified
+        </span>
+      `;
+    }
+
+    function renderCompensationBadge(c) {
+      if (c.compensationType === 'Paid Stipend') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-coral text-white text-xs font-bold shadow-xs">Paid: ${c.stipendLabel}</span>`;
+      }
+      if (c.compensationType === 'Unpaid (Free)') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emeraldTeal/10 text-emeraldTeal border border-emeraldTeal/20 text-xs font-semibold">Unpaid (Free)</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">Training Fee: ${c.feeLabel || 'Applies'}</span>`;
+    }
+
+    function renderCenterCard(c, listView = false) {
+      const isSaved = Boolean(state.shortlist[c.id]);
+      const isCompared = state.compareIds.includes(c.id);
+      const stayShort = c.stayType === 'No stay provided' ? 'No Stay' : c.stayType;
+      const foodShort = c.foodType.length > 22 ? c.foodType.slice(0, 22) + '…' : c.foodType;
+
+      return `
+        <article onclick="navigate('detail', '${c.id}')" class="cursor-pointer bg-white border ${isCompared ? 'border-emeraldTeal ring-1 ring-emeraldTeal/30' : 'border-warmBorder'} rounded-2xl p-5 card-hover flex ${listView ? 'flex-col md:flex-row md:items-center md:justify-between gap-4' : 'flex-col justify-between gap-4'}">
+          <div class="${listView ? 'flex-1' : ''}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  ${renderVerifiedBadge(c)}
+                </div>
+                <h3 class="font-display font-bold text-lg text-emeraldTeal leading-snug hover:underline">${c.name}</h3>
+                <div class="flex items-center gap-1.5 text-sm text-gray-600 mt-0.5">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-emeraldTeal shrink-0"></i>
+                  <span>${c.hub} • <strong class="font-medium text-gray-800">${c.district}</strong></span>
+                </div>
+              </div>
+              <button onclick="toggleSave('${c.id}', event)" class="p-1.5 rounded-lg hover:bg-alabaster transition-colors shrink-0" title="${isSaved ? 'Remove from Shortlist' : 'Save to Shortlist'}">
+                <i data-lucide="bookmark" class="w-5 h-5 ${isSaved ? 'fill-coral text-coral' : 'text-gray-400 hover:text-coral'}"></i>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 my-3">
+              ${renderCompensationBadge(c)}
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-alabaster text-gray-800 text-xs font-semibold">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> ${c.rating.toFixed(1)} <span class="text-gray-500 font-normal">(${c.reviewCount})</span>
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              ${c.streams.map(s => `<span class="px-2.5 py-0.5 rounded-md bg-emeraldTeal/5 border border-emeraldTeal/15 text-emeraldTeal text-xs font-medium">${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="${listView ? 'md:w-64 md:border-l md:border-warmBorder md:pl-5 flex flex-col justify-center gap-3' : 'pt-3 border-t border-warmBorder/80 flex flex-col gap-2.5'}">
+            <div class="flex flex-col ${listView ? 'gap-1.5' : 'sm:flex-row sm:items-center gap-2 sm:gap-4'} text-xs text-gray-700 font-medium">
+              <span class="inline-flex items-center gap-1.5" title="${c.stayType}"><i data-lucide="bed-double" class="w-4 h-4 text-emeraldTeal shrink-0"></i> ${stayShort}</span>
+              <span class="inline-flex items-center gap-1.5" title="${c.foodType}"><i data-lucide="utensils" class="w-4 h-4 text-emeraldTeal shrink-0"></i> ${foodShort}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <label onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 text-xs font-semibold ${isCompared ? 'text-emeraldTeal' : 'text-gray-600'} cursor-pointer select-none">
+                <input type="checkbox" ${isCompared ? 'checked' : ''} onchange="toggleCompare('${c.id}', event)" class="rounded accent-emeraldTeal w-3.5 h-3.5" />
+                Compare
+              </label>
+              <span class="text-xs font-bold text-coral whitespace-nowrap">View Details →</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // -------------------- RENDER: HOME PAGE --------------------
+    function renderHome() {
+      const topCenters = [...state.centers].sort((a, b) => b.rating - a.rating).slice(0, 4);
+      const hubs = [
+        { name: 'Kochi (Infopark)', district: 'Ernakulam / Kochi', count: state.centers.filter(c => c.district === 'Ernakulam / Kochi').length, tag: 'IT & Finance Hub' },
+        { name: 'Trivandrum (Technopark)', district: 'Thiruvananthapuram', count: state.centers.filter(c => c.district === 'Thiruvananthapuram').length, tag: 'AI & Analytics' },
+        { name: 'Kozhikode (Cyberpark)', district: 'Kozhikode', count: state.centers.filter(c => c.district === 'Kozhikode').length, tag: 'Cloud & Open Source' },
+        { name: 'Malappuram (Perintalmanna)', district: 'Malappuram', count: state.centers.filter(c => c.district === 'Malappuram').length, tag: 'FinTech & Software' },
+        { name: 'Thrissur', district: 'Thrissur', count: state.centers.filter(c => c.district === 'Thrissur').length, tag: 'Media & Design' }
+      ];
+
+      return `
+        <section class="fade-in">
+          <!-- Hero -->
+          <div class="bg-alabaster pt-12 pb-14 md:pt-20 md:pb-20 border-b border-warmBorder">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-warmBorder text-emeraldTeal text-xs font-bold uppercase tracking-wider mb-6 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                ${state.centers.length} Centers Listed Across Kerala
+              </span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-emeraldTeal tracking-tight leading-tight">
+                Find the right <span class="text-coral">internship center</span> in Kerala — compare stipend, food & stay.
+              </h1>
+              <p class="mt-4 text-base sm:text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">
+                Built for BCA, B.Com, B.Tech, BBA, and Diploma students. Explore all 14 districts, calculate your true monthly cost, and track your applications in one place.
+              </p>
+
+              <!-- Quick Search Bar -->
+              <form onsubmit="handleHeroSearch(event)" class="mt-8 max-w-2xl mx-auto bg-white border border-warmBorder rounded-2xl p-2 shadow-lg flex flex-col sm:flex-row gap-2">
+                <div class="flex-1 flex items-center gap-2.5 px-3 py-2">
+                  <i data-lucide="search" class="w-5 h-5 text-emeraldTeal/60"></i>
+                  <input id="hero-search-input" type="text" placeholder="Search by skill, company, or Kerala district..." class="w-full text-sm sm:text-base outline-none bg-transparent placeholder:text-gray-400" />
+                </div>
+                <button type="submit" class="px-6 py-3 rounded-xl bg-coral hover:bg-coralDark text-white font-display font-bold text-sm sm:text-base transition-colors shadow-sm cursor-pointer">
+                  Search
+                </button>
+              </form>
+
+              <!-- Quick Filter Pills -->
+              <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+                <span class="text-xs font-semibold text-gray-500 mr-1">Popular:</span>
+                <button onclick="quickFilterStream('BCA / MCA')" class="px-3.5 py-1.5 rounded-full bg-white border border-warmBorder hover:border-emeraldTeal text-emeraldTeal text-xs font-semibold transition-colors">BCA / MCA</button>
+                <button onclick="quickFilterStream('B.Com / M.Com')" class="px-3.5 py-1.5 rounded-full bg-white border border-warmBorder hover:border-emeraldTeal text-emeraldTeal text-xs font-semibold transition-colors">B.Com / M.Com</button>
+                <button onclick="quickFilterPaid()" class="px-3.5 py-1.5 rounded-full bg-coral/10 border border-coral/30 hover:bg-coral hover:text-white text-coral text-xs font-bold transition-colors">Paid Only</button>
+                <button onclick="quickFilterUnpaid()" class="px-3.5 py-1.5 rounded-full bg-white border border-emeraldTeal/30 hover:bg-emeraldTeal hover:text-white text-emeraldTeal text-xs font-semibold transition-colors">Unpaid (Free)</button>
+                <button onclick="quickFilterStay()" class="px-3.5 py-1.5 rounded-full bg-emeraldTeal/10 border border-emeraldTeal/20 hover:bg-emeraldTeal hover:text-white text-emeraldTeal text-xs font-semibold transition-colors">Hostel / Stay Available</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- New Tools Highlight Strip -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button onclick="navigate('compare')" class="bg-white border border-warmBorder rounded-2xl p-4 shadow-sm hover:border-emeraldTeal text-left flex items-center gap-3.5 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-emeraldTeal/10 text-emeraldTeal flex items-center justify-center shrink-0"><i data-lucide="scale" class="w-5 h-5"></i></div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-emeraldTeal">Side-by-Side Compare</h3>
+                  <p class="text-xs text-gray-500">Compare up to 3 centers on rent, food & credits.</p>
+                </div>
+              </button>
+              <button onclick="navigate('guides')" class="bg-white border border-warmBorder rounded-2xl p-4 shadow-sm hover:border-emeraldTeal text-left flex items-center gap-3.5 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-coral/10 text-coral flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-emeraldTeal">University Credit Guides</h3>
+                  <p class="text-xs text-gray-500">Download KTU, Calicut & MG NOC templates.</p>
+                </div>
+              </button>
+              <button onclick="navigate('shortlist')" class="bg-white border border-warmBorder rounded-2xl p-4 shadow-sm hover:border-emeraldTeal text-left flex items-center gap-3.5 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-emeraldTeal/10 text-emeraldTeal flex items-center justify-center shrink-0"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-emeraldTeal">Application Tracker</h3>
+                  <p class="text-xs text-gray-500">Track enquiries, interviews & personal notes.</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Featured Hubs -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3">
+              <div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-emeraldTeal">Featured Kerala Hubs</h2>
+                <p class="text-sm text-gray-600 mt-1">Explore active internship clusters across major cities and IT parks.</p>
+              </div>
+              <button onclick="state.viewMode='map'; navigate('directory');" class="text-sm font-bold text-coral hover:underline flex items-center gap-1">
+                <i data-lucide="map" class="w-4 h-4"></i> Open Interactive Map →
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              ${hubs.map(h => `
+                <button onclick="quickFilterHub('${h.district}')" class="text-left bg-white border border-warmBorder rounded-2xl p-5 card-hover group">
+                  <div class="w-10 h-10 rounded-xl bg-emeraldTeal/10 text-emeraldTeal flex items-center justify-center mb-3 group-hover:bg-emeraldTeal group-hover:text-white transition-colors">
+                    <i data-lucide="building-2" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-display font-bold text-emeraldTeal text-base">${h.name}</h3>
+                  <p class="text-xs text-gray-500 mt-0.5">${h.tag}</p>
+                  <p class="text-xs font-bold text-coral mt-3">${h.count} Center${h.count === 1 ? '' : 's'} →</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Top Rated Centers -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-3">
+              <div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-emeraldTeal">Top-Rated Internship Centers</h2>
+                <p class="text-sm text-gray-600 mt-1">Highest student ratings for mentorship, stipend transparency, and facilities.</p>
+              </div>
+              <button onclick="navigate('directory')" class="px-4 py-2 rounded-xl bg-emeraldTeal hover:bg-emeraldDark text-white text-sm font-semibold transition-colors">Explore All ${state.centers.length} Centers</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${topCenters.map(c => renderCenterCard(c, false)).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------- RENDER: DIRECTORY PAGE (+ MAP VIEW) --------------------
+    function toggleFilterStream(stream) {
+      const idx = state.filters.streams.indexOf(stream);
+      if (idx > -1) state.filters.streams.splice(idx, 1);
+      else state.filters.streams.push(stream);
+      render();
+    }
+
+    function toggleFilterFacility(fac) {
+      const idx = state.filters.facilities.indexOf(fac);
+      if (idx > -1) state.filters.facilities.splice(idx, 1);
+      else state.filters.facilities.push(fac);
+      render();
+    }
+
+    function renderFilterSidebar() {
+      const f = state.filters;
+      return `
+        <div class="bg-white border border-warmBorder rounded-2xl p-5 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-emeraldTeal text-base">Filters</h3>
+            <button onclick="resetFilters(); render();" class="text-xs font-semibold text-coral hover:underline">Clear all</button>
+          </div>
+
+          <!-- Verified Only Toggle -->
+          <label class="flex items-center justify-between p-3 rounded-xl bg-emeraldTeal/5 border border-emeraldTeal/20 cursor-pointer">
+            <span class="flex items-center gap-2 text-xs font-bold text-emeraldTeal">
+              <i data-lucide="shield-check" class="w-4 h-4"></i> Verified Centers Only
+            </span>
+            <input type="checkbox" ${f.verifiedOnly ? 'checked' : ''} onchange="state.filters.verifiedOnly=this.checked; render();" class="accent-emeraldTeal w-4 h-4 rounded" />
+          </label>
+
+          <!-- Search -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Keyword</label>
+            <input type="text" value="${f.search}" oninput="state.filters.search=this.value; render();" placeholder="Company, skill, or hub..." class="w-full px-3 py-2 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal bg-alabaster/40" />
+          </div>
+
+          <!-- District -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">District (All 14)</label>
+            <select onchange="state.filters.district=this.value; render();" class="w-full px-3 py-2 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal bg-white">
+              <option value="ALL" ${f.district === 'ALL' ? 'selected' : ''}>All Kerala Districts</option>
+              ${KERALA_DISTRICTS.map(d => `<option value="${d}" ${f.district === d ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Streams -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Academic Stream</label>
+            <div class="flex flex-wrap gap-1.5">
+              ${ALL_STREAMS.map(s => {
+                const active = f.streams.includes(s);
+                return `<button onclick="toggleFilterStream('${s}')" class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${active ? 'bg-emeraldTeal text-white border-emeraldTeal' : 'bg-alabaster/60 text-gray-700 border-warmBorder hover:border-emeraldTeal'}">${s}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Compensation -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Compensation Type</label>
+            <div class="space-y-1.5 text-sm">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="radio" name="comp" value="ALL" ${f.compensation === 'ALL' ? 'checked' : ''} onchange="state.filters.compensation='ALL'; render();" class="accent-emeraldTeal" />
+                  <span>All Types</span>
+                </span>
+                <span class="text-[11px] font-semibold text-gray-500 bg-alabaster px-2 py-0.5 rounded-full">${state.centers.length}</span>
+              </label>
+              ${COMPENSATION_TYPES.map(t => {
+                const count = state.centers.filter(c => c.compensationType === t).length;
+                return `
+                  <label class="flex items-center justify-between cursor-pointer">
+                    <span class="flex items-center gap-2">
+                      <input type="radio" name="comp" value="${t}" ${f.compensation === t ? 'checked' : ''} onchange="state.filters.compensation='${t}'; render();" class="accent-emeraldTeal" />
+                      <span class="${t === 'Paid Stipend' ? 'font-semibold text-coral' : (t === 'Unpaid (Free)' ? 'font-semibold text-emeraldTeal' : '')}">${t}</span>
+                    </span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${t === 'Unpaid (Free)' ? 'bg-emeraldTeal/10 text-emeraldTeal' : 'bg-alabaster text-gray-500'}">${count}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Facilities -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Food, Stay & Perks</label>
+            <div class="space-y-2 text-sm">
+              ${[
+                { id: 'stay', label: 'Hostel / PG Stay Available' },
+                { id: 'hostel', label: 'Hostel Only' },
+                { id: 'freeFood', label: 'Free Lunch / Snacks' },
+                { id: 'cafeteria', label: 'Paid Cafeteria On-site' },
+                { id: 'wifi', label: 'Wi-Fi Enabled' },
+                { id: 'placement', label: 'Placement Assistance' }
+              ].map(fac => `
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" ${f.facilities.includes(fac.id) ? 'checked' : ''} onchange="toggleFilterFacility('${fac.id}')" class="rounded accent-emeraldTeal" />
+                  <span>${fac.label}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Minimum Rating -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Minimum Rating</label>
+            <select onchange="state.filters.minRating=parseFloat(this.value); render();" class="w-full px-3 py-2 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal bg-white">
+              <option value="0" ${f.minRating === 0 ? 'selected' : ''}>Any Rating</option>
+              <option value="4.5" ${f.minRating === 4.5 ? 'selected' : ''}>4.5+ ★ Excellent</option>
+              <option value="4.0" ${f.minRating === 4.0 ? 'selected' : ''}>4.0+ ★ Very Good</option>
+              <option value="3.5" ${f.minRating === 3.5 ? 'selected' : ''}>3.5+ ★ Good</option>
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMapView(results) {
+      const countsByDistrict = {};
+      results.forEach(c => {
+        countsByDistrict[c.district] = countsByDistrict[c.district] || [];
+        countsByDistrict[c.district].push(c);
+      });
+      const activeDistrict = state.selectedMapDistrict && countsByDistrict[state.selectedMapDistrict]
+        ? state.selectedMapDistrict
+        : Object.keys(countsByDistrict)[0] || null;
+      const previewCenters = activeDistrict ? countsByDistrict[activeDistrict] : [];
+
+      return `
+        <div class="bg-white border border-warmBorder rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <!-- Stylized Kerala SVG Map -->
+          <div class="md:col-span-6 bg-alabaster/70 border border-warmBorder rounded-2xl p-4 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emeraldTeal">Interactive Kerala District Map</span>
+              <span class="text-[11px] text-gray-500">Click any pin to preview</span>
+            </div>
+            <svg viewBox="0 0 320 560" class="w-full max-w-[290px] h-auto select-none">
+              <!-- Stylized Kerala silhouette -->
+              <path d="M68,28 C95,18 125,38 142,68 C160,98 188,118 190,152 C192,186 218,218 228,255 C238,292 248,325 245,365 C242,405 225,442 212,482 C202,512 195,535 178,542 C162,548 142,515 130,482 C118,448 112,408 110,368 C108,328 104,288 94,248 C84,208 68,162 58,118 C48,78 52,38 68,28 Z"
+                fill="#FFFFFF" stroke="#17645F" stroke-width="2.5" opacity="0.95" />
+              <!-- Subtle district label lines -->
+              <text x="15" y="545" font-size="10" fill="#17645F" opacity="0.6" font-weight="600">Arabian Sea • 14 Districts</text>
+
+              ${Object.entries(DISTRICT_COORDS).map(([dist, pos]) => {
+                const list = countsByDistrict[dist] || [];
+                const hasCenters = list.length > 0;
+                const isSelected = activeDistrict === dist;
+                return `
+                  <g class="cursor-pointer" onclick="state.selectedMapDistrict='${dist}'; render();">
+                    ${isSelected ? `<circle cx="${pos.x}" cy="${pos.y}" r="18" fill="#FF6845" opacity="0.22" />` : ''}
+                    <circle cx="${pos.x}" cy="${pos.y}" r="${hasCenters ? (isSelected ? 11 : 9) : 4}"
+                      fill="${hasCenters ? (isSelected ? '#FF6845' : '#17645F') : '#CFC6BA'}"
+                      stroke="#FFFFFF" stroke-width="2" />
+                    ${hasCenters ? `<text x="${pos.x}" y="${pos.y + 3.5}" text-anchor="middle" font-size="9" fill="#FFFFFF" font-weight="700">${list.length}</text>` : ''}
+                    <text x="${pos.x + (hasCenters ? 14 : 8)}" y="${pos.y + 3}" font-size="${hasCenters ? '9.5' : '8'}" fill="${hasCenters ? '#17645F' : '#8A8177'}" font-weight="${isSelected ? '800' : (hasCenters ? '600' : '400')}">
+                      ${dist.split(' / ')[0]}
+                    </text>
+                  </g>
+                `;
+              }).join('')}
+            </svg>
+          </div>
+
+          <!-- District Preview Panel -->
+          <div class="md:col-span-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-warmBorder pb-3">
+              <div>
+                <h3 class="font-display font-bold text-lg text-emeraldTeal">${activeDistrict || 'Select a District'}</h3>
+                <p class="text-xs text-gray-500">${previewCenters.length} filtered center${previewCenters.length === 1 ? '' : 's'}</p>
+              </div>
+              ${activeDistrict ? `<button onclick="state.filters.district='${activeDistrict}'; state.viewMode='grid'; render();" class="text-xs font-bold text-coral hover:underline">Show in Grid →</button>` : ''}
+            </div>
+
+            ${previewCenters.length === 0 ? `
+              <p class="text-sm text-gray-600 py-8 text-center">No centers in this district match your current filters.</p>
+            ` : `
+              <div class="space-y-3 max-h-[430px] overflow-y-auto pr-1">
+                ${previewCenters.map(c => `
+                  <div class="p-4 rounded-xl border border-warmBorder bg-alabaster/40 hover:border-emeraldTeal transition-colors">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-1.5 mb-1">${renderVerifiedBadge(c)}</div>
+                        <h4 class="font-display font-bold text-sm text-emeraldTeal">${c.name}</h4>
+                        <p class="text-xs text-gray-600 mt-0.5">${c.hub}</p>
+                      </div>
+                      <span class="inline-flex items-center gap-1 text-xs font-bold text-gray-800">
+                        <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> ${c.rating.toFixed(1)}
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-warmBorder/60">
+                      ${renderCompensationBadge(c)}
+                      <button onclick="navigate('detail','${c.id}')" class="px-3 py-1.5 rounded-lg bg-emeraldTeal text-white text-xs font-bold hover:bg-emeraldDark">View Details</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDirectory() {
+      const results = getFilteredCenters();
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-emeraldTeal">Explore Internship Centers</h1>
+              <p class="text-sm text-gray-600 mt-0.5">Showing <strong class="text-emeraldTeal">${results.length}</strong> center${results.length === 1 ? '' : 's'} across Kerala</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="state.mobileFilterOpen=!state.mobileFilterOpen; render();" class="lg:hidden px-3.5 py-2 rounded-xl bg-white border border-warmBorder text-sm font-semibold text-emeraldTeal flex items-center gap-1.5">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> Filters
+              </button>
+              <select onchange="state.sortBy=this.value; render();" class="px-3.5 py-2 rounded-xl bg-white border border-warmBorder text-sm font-medium outline-none focus:border-emeraldTeal">
+                <option value="rating" ${state.sortBy === 'rating' ? 'selected' : ''}>Sort: Top Rated</option>
+                <option value="stipend" ${state.sortBy === 'stipend' ? 'selected' : ''}>Sort: Highest Stipend</option>
+                <option value="reviews" ${state.sortBy === 'reviews' ? 'selected' : ''}>Sort: Most Reviewed</option>
+              </select>
+              <div class="flex bg-white border border-warmBorder rounded-xl p-1">
+                <button onclick="state.viewMode='grid'; render();" class="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 ${state.viewMode === 'grid' ? 'bg-emeraldTeal text-white' : 'text-gray-600'}"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Grid</button>
+                <button onclick="state.viewMode='list'; render();" class="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 ${state.viewMode === 'list' ? 'bg-emeraldTeal text-white' : 'text-gray-600'}"><i data-lucide="list" class="w-3.5 h-3.5"></i> List</button>
+                <button onclick="state.viewMode='map'; render();" class="px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 ${state.viewMode === 'map' ? 'bg-emeraldTeal text-white' : 'text-gray-600'}"><i data-lucide="map" class="w-3.5 h-3.5"></i> Map</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col lg:flex-row gap-6 items-start">
+            <aside class="w-full lg:w-72 shrink-0 ${state.mobileFilterOpen ? 'block' : 'hidden lg:block'} lg:sticky lg:top-20">
+              ${renderFilterSidebar()}
+            </aside>
+
+            <div class="flex-1 w-full">
+              ${results.length === 0 ? `
+                <div class="bg-white border border-warmBorder rounded-2xl p-12 text-center">
+                  <p class="font-display font-bold text-lg text-emeraldTeal">No internship centers match these filters</p>
+                  <p class="text-sm text-gray-600 mt-1">Try removing one or two filters to explore more Kerala centers.</p>
+                  <button onclick="resetFilters(); render();" class="mt-4 px-5 py-2.5 rounded-xl bg-coral text-white text-sm font-bold">Reset All Filters</button>
+                </div>
+              ` : state.viewMode === 'map' ? renderMapView(results) : `
+                <div class="${state.viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 gap-5' : 'space-y-4'}">
+                  ${results.map(c => renderCenterCard(c, state.viewMode === 'list')).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------- RENDER: CENTER DETAIL PAGE (+ COST CALC & Q&A TABS) --------------------
+    function renderCostCalculatorWidget(c) {
+      const calc = state.costCalc;
+      const totalCosts = calc.feeMonthly + calc.stayRent + calc.foodCost + calc.commute;
+      const net = calc.stipend - totalCosts;
+      const isSavings = net >= 0;
+
+      return `
+        <div class="bg-white border border-warmBorder rounded-2xl p-6">
+          <div class="flex items-start justify-between gap-3 mb-5">
+            <div>
+              <h2 class="font-display font-bold text-xl text-emeraldTeal flex items-center gap-2">
+                <i data-lucide="calculator" class="w-5 h-5 text-coral"></i> Total Monthly Cost / Savings Calculator
+              </h2>
+              <p class="text-xs text-gray-600 mt-1">Estimate your real out-of-pocket cost or savings for <strong>${c.name}</strong>.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Monthly Stipend (₹)</label>
+              <input type="number" min="0" step="500" value="${calc.stipend}" oninput="state.costCalc.stipend=Number(this.value)||0; render();" class="w-full px-3.5 py-2 rounded-xl border border-warmBorder text-sm font-semibold outline-none focus:border-emeraldTeal" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Monthly Training Fee (₹)</label>
+              <input type="number" min="0" step="500" value="${calc.feeMonthly}" oninput="state.costCalc.feeMonthly=Number(this.value)||0; render();" class="w-full px-3.5 py-2 rounded-xl border border-warmBorder text-sm font-semibold outline-none focus:border-emeraldTeal" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Hostel / PG Rent (₹/mo)</label>
+              <input type="number" min="0" step="500" value="${calc.stayRent}" oninput="state.costCalc.stayRent=Number(this.value)||0; render();" class="w-full px-3.5 py-2 rounded-xl border border-warmBorder text-sm font-semibold outline-none focus:border-emeraldTeal" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Food / Mess Cost (₹/mo)</label>
+              <input type="number" min="0" step="250" value="${calc.foodCost}" oninput="state.costCalc.foodCost=Number(this.value)||0; render();" class="w-full px-3.5 py-2 rounded-xl border border-warmBorder text-sm font-semibold outline-none focus:border-emeraldTeal" />
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <div class="flex justify-between text-xs font-bold text-gray-600 mb-1">
+              <span>Local Commute (Bus / Metro / Auto)</span>
+              <span class="text-emeraldTeal">₹${calc.commute.toLocaleString('en-IN')}/mo</span>
+            </div>
+            <input type="range" min="0" max="3000" step="100" value="${calc.commute}" oninput="state.costCalc.commute=Number(this.value); render();" class="w-full" />
+            <div class="flex justify-between text-[11px] text-gray-400">
+              <span>₹0 (Walk)</span>
+              <span>₹1,500</span>
+              <span>₹3,000</span>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl border ${isSavings ? 'bg-emeraldTeal/10 border-emeraldTeal/30' : 'bg-coral/10 border-coral/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider ${isSavings ? 'text-emeraldTeal' : 'text-coral'}">
+                ${isSavings ? 'Estimated Net Monthly Savings' : 'Estimated Out-of-Pocket Cost / mo'}
+              </span>
+              <p class="text-xs text-gray-600 mt-1">
+                ₹${calc.stipend.toLocaleString('en-IN')} stipend − ₹${totalCosts.toLocaleString('en-IN')} total expenses
+              </p>
+            </div>
+            <div class="font-display font-extrabold text-3xl ${isSavings ? 'text-emeraldTeal' : 'text-coral'}">
+              ${isSavings ? '+' : '-'}₹${Math.abs(net).toLocaleString('en-IN')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDetail() {
+      const c = state.centers.find(x => x.id === state.selectedCenterId);
+      if (!c) return `<div class="max-w-4xl mx-auto p-12 text-center"><p>Center not found.</p><button onclick="navigate('directory')" class="mt-3 px-4 py-2 bg-emeraldTeal text-white rounded-xl">Back to Directory</button></div>`;
+      const isSaved = Boolean(state.shortlist[c.id]);
+      const isCompared = state.compareIds.includes(c.id);
+      const qas = c.qas || [];
+
+      return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 fade-in">
+          <button onclick="navigate('directory')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emeraldTeal hover:underline mb-5">
+            ← Back to Directory
+          </button>
+
+          <!-- Header Card -->
+          <div class="bg-white border border-warmBorder rounded-2xl p-6 sm:p-8 shadow-xs mb-6">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-5">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  ${renderVerifiedBadge(c)}
+                  ${renderCompensationBadge(c)}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-alabaster text-xs font-semibold text-gray-800">
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> ${c.rating.toFixed(1)} (${c.reviewCount} verified reviews)
+                  </span>
+                </div>
+                <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-emeraldTeal">${c.name}</h1>
+                <p class="flex items-center gap-1.5 text-sm sm:text-base text-gray-600 mt-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-emeraldTeal shrink-0"></i>
+                  <span>${c.hub} • <strong class="text-gray-800">${c.district}</strong></span>
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  ${c.streams.map(s => `<span class="px-3 py-1 rounded-lg bg-emeraldTeal/10 text-emeraldTeal text-xs font-semibold">${s}</span>`).join('')}
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+                <button onclick="openEnquiryModal('${c.id}')" class="px-6 py-3 rounded-xl bg-coral hover:bg-coralDark text-white font-display font-bold text-sm shadow-sm transition-colors">
+                  Apply / WhatsApp Enquire
+                </button>
+                <div class="flex gap-2">
+                  <button onclick="toggleSave('${c.id}')" class="flex-1 px-4 py-2.5 rounded-xl bg-alabaster hover:bg-warmBorder/70 border border-warmBorder text-emeraldTeal font-semibold text-xs flex items-center justify-center gap-1.5">
+                    <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-coral text-coral' : ''}"></i> ${isSaved ? 'Saved' : 'Save'}
+                  </button>
+                  <button onclick="toggleCompare('${c.id}')" class="flex-1 px-4 py-2.5 rounded-xl ${isCompared ? 'bg-emeraldTeal text-white border-emeraldTeal' : 'bg-alabaster text-emeraldTeal border-warmBorder'} border font-semibold text-xs flex items-center justify-center gap-1.5">
+                    <i data-lucide="scale" class="w-4 h-4"></i> ${isCompared ? 'Compared' : 'Compare'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detail Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6 border-b border-warmBorder pb-3">
+            ${[
+              { id: 'overview', label: 'Overview & Tracks', icon: 'layout-list' },
+              { id: 'cost', label: 'Cost Calculator', icon: 'calculator' },
+              { id: 'reviews', label: `Reviews (${c.reviewCount})`, icon: 'message-square' },
+              { id: 'qa', label: `Alumni Q&A (${qas.length})`, icon: 'help-circle' }
+            ].map(t => `
+              <button onclick="state.detailTab='${t.id}'; render();" class="px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-colors ${state.detailTab === t.id ? 'bg-emeraldTeal text-white' : 'bg-white border border-warmBorder text-gray-700 hover:border-emeraldTeal'}">
+                <i data-lucide="${t.icon}" class="w-4 h-4"></i> ${t.label}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Main Tab Content -->
+            <div class="lg:col-span-2 space-y-6">
+              ${state.detailTab === 'overview' ? `
+                <div class="bg-white border border-warmBorder rounded-2xl p-6">
+                  <h2 class="font-display font-bold text-xl text-emeraldTeal mb-3">About this Internship Center</h2>
+                  <p class="text-sm sm:text-base text-gray-700 leading-relaxed">${c.overview}</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 pt-5 border-t border-warmBorder text-sm">
+                    <div>
+                      <span class="block text-xs font-bold uppercase text-gray-500 mb-1">Full Address</span>
+                      <p class="text-gray-800">${c.address}</p>
+                    </div>
+                    <div>
+                      <span class="block text-xs font-bold uppercase text-gray-500 mb-1">Working Hours</span>
+                      <p class="text-gray-800">${c.hours}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white border border-warmBorder rounded-2xl p-6">
+                  <h2 class="font-display font-bold text-xl text-emeraldTeal mb-4">Available Internship Tracks</h2>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse">
+                      <thead>
+                        <tr class="border-b border-warmBorder text-xs uppercase text-gray-500">
+                          <th class="py-2.5 pr-4">Role</th>
+                          <th class="py-2.5 pr-4">Stream</th>
+                          <th class="py-2.5 pr-4">Duration</th>
+                          <th class="py-2.5 pr-4">Mode</th>
+                          <th class="py-2.5">Stipend / Fee</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-warmBorder/60">
+                        ${c.tracks.map(t => `
+                          <tr>
+                            <td class="py-3 pr-4 font-semibold text-emeraldTeal">${t.role}</td>
+                            <td class="py-3 pr-4 text-gray-700">${t.stream}</td>
+                            <td class="py-3 pr-4 text-gray-700">${t.duration}</td>
+                            <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded bg-alabaster text-xs font-medium">${t.mode}</span></td>
+                            <td class="py-3 font-bold text-coral whitespace-nowrap">${t.pay}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ` : state.detailTab === 'cost' ? renderCostCalculatorWidget(c)
+                : state.detailTab === 'reviews' ? `
+                <div class="bg-white border border-warmBorder rounded-2xl p-6">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                      <h2 class="font-display font-bold text-xl text-emeraldTeal">Student Reviews (${c.reviewCount})</h2>
+                      <p class="text-xs text-gray-500 mt-0.5">Verified feedback from past Kerala interns</p>
+                    </div>
+                    <button onclick="openReviewModal('${c.id}')" class="px-4 py-2 rounded-xl bg-coral hover:bg-coralDark text-white text-sm font-bold transition-colors">
+                      Write a Review
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 p-4 rounded-xl bg-alabaster/60 border border-warmBorder/60">
+                    ${[
+                      { label: 'Mentorship', val: c.breakdown?.mentorship || c.rating },
+                      { label: 'Facilities', val: c.breakdown?.facilities || c.rating },
+                      { label: 'Work Culture', val: c.breakdown?.culture || c.rating }
+                    ].map(b => `
+                      <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                          <span class="text-gray-700">${b.label}</span>
+                          <span class="text-emeraldTeal">${Number(b.val).toFixed(1)}</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-warmBorder overflow-hidden">
+                          <div class="h-full bg-emeraldTeal rounded-full" style="width:${(b.val / 5) * 100}%"></div>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+
+                  <div class="space-y-4">
+                    ${c.reviews.map(r => `
+                      <div class="p-4 rounded-xl border border-warmBorder bg-white">
+                        <div class="flex items-start justify-between gap-2">
+                          <div>
+                            <p class="font-bold text-sm text-gray-900">${r.author}</p>
+                            <p class="text-xs text-gray-500">${r.stream} • ${r.date}</p>
+                          </div>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-alabaster text-xs font-bold"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> ${r.rating}.0</span>
+                        </div>
+                        <p class="text-sm text-gray-700 mt-2.5 leading-relaxed">${r.comment}</p>
+                        ${r.verifiedFacilities ? `<span class="inline-flex items-center gap-1 mt-2.5 text-xs font-semibold text-emeraldTeal"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Confirmed food & stay details are accurate</span>` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : `
+                <div class="bg-white border border-warmBorder rounded-2xl p-6 space-y-6">
+                  <div>
+                    <h2 class="font-display font-bold text-xl text-emeraldTeal">Placement & Alumni Q&A</h2>
+                    <p class="text-xs text-gray-600 mt-0.5">Ask practical questions about hostel safety, sem exam leaves, or certificates.</p>
+                  </div>
+
+                  <!-- Ask Question Form -->
+                  <form onsubmit="submitQuestion(event, '${c.id}')" class="p-4 rounded-xl bg-alabaster/70 border border-warmBorder space-y-3">
+                    <textarea id="qa-question" required rows="2" placeholder="Ask a question (e.g., Is the hostel within walking distance?)" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder bg-white text-sm outline-none focus:border-emeraldTeal"></textarea>
+                    <div class="flex flex-col sm:flex-row gap-2 justify-between">
+                      <input id="qa-author" type="text" placeholder="Your name (optional)" class="px-3.5 py-2 rounded-xl border border-warmBorder bg-white text-xs outline-none focus:border-emeraldTeal sm:w-56" />
+                      <button type="submit" class="px-5 py-2 rounded-xl bg-coral hover:bg-coralDark text-white text-xs font-bold transition-colors">Post Question</button>
+                    </div>
+                  </form>
+
+                  <div class="space-y-4">
+                    ${qas.length === 0 ? `<p class="text-sm text-gray-500 text-center py-6">No questions yet. Be the first to ask!</p>` : qas.map(q => `
+                      <div class="p-4 rounded-xl border border-warmBorder bg-white">
+                        <p class="font-bold text-sm text-emeraldTeal">Q: ${q.question}</p>
+                        ${q.answer ? `
+                          <p class="text-sm text-gray-700 mt-2 pl-3 border-l-2 border-emeraldTeal/40">${q.answer}</p>
+                          <p class="text-[11px] text-gray-400 mt-2">Answered by <strong>${q.author}</strong> • ${q.date}</p>
+                        ` : `
+                          <p class="text-xs text-amber-700 bg-amber-50 inline-block px-2.5 py-1 rounded-full mt-2 font-medium">Awaiting answer from alumni or center admin</p>
+                        `}
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `}
+            </div>
+
+            <!-- Right Sidebar: Facilities Breakdown -->
+            <aside class="space-y-5">
+              <div class="bg-white border border-warmBorder rounded-2xl p-6">
+                <h3 class="font-display font-bold text-lg text-emeraldTeal mb-4">Facilities Breakdown</h3>
+                <div class="space-y-4">
+                  <div class="p-3.5 rounded-xl bg-alabaster/60 border border-warmBorder/70">
+                    <div class="flex items-center gap-2 font-bold text-sm text-emeraldTeal mb-1">
+                      <i data-lucide="bed-double" class="w-4 h-4"></i> Accommodation / Stay
+                    </div>
+                    <p class="text-sm font-semibold text-gray-900">${c.stayType}</p>
+                    <p class="text-xs text-gray-600 mt-1">Est. Rent: <strong>${c.stayCost}</strong> • ${c.stayDistance}</p>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-alabaster/60 border border-warmBorder/70">
+                    <div class="flex items-center gap-2 font-bold text-sm text-emeraldTeal mb-1">
+                      <i data-lucide="utensils" class="w-4 h-4"></i> Food / Canteen
+                    </div>
+                    <p class="text-sm font-semibold text-gray-900">${c.foodType}</p>
+                    <p class="text-xs text-gray-600 mt-1">Est. Cost: <strong>${c.foodCost}</strong></p>
+                    <p class="text-xs text-gray-600 mt-1">${c.foodDetails}</p>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">University Credit Ready</h4>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${(c.universities || ['KTU', 'Calicut University']).map(u => `<span class="px-2.5 py-1 rounded-lg bg-alabaster border border-warmBorder text-xs font-semibold text-gray-700">${u}</span>`).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Other Perks</h4>
+                    <div class="flex flex-wrap gap-2">
+                      ${c.perks.map(p => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emeraldTeal/10 text-emeraldTeal text-xs font-semibold"><i data-lucide="check" class="w-3 h-3"></i> ${p}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+                <button onclick="state.detailTab='cost'; render();" class="mt-5 w-full py-2.5 rounded-xl bg-coral/10 hover:bg-coral hover:text-white text-coral border border-coral/25 text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                  <i data-lucide="calculator" class="w-4 h-4"></i> Open Monthly Cost Calculator
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+      `;
+    }
+
+    function submitQuestion(e, centerId) {
+      e.preventDefault();
+      const c = state.centers.find(x => x.id === centerId);
+      const question = document.getElementById('qa-question').value.trim();
+      const author = document.getElementById('qa-author').value.trim() || 'Student';
+      if (!c.qas) c.qas = [];
+      c.qas.unshift({ question, answer: '', author, date: 'Just now' });
+      saveCenters();
+      showToast('Your question has been posted!');
+      render();
+    }
+
+    // -------------------- RENDER: COMPARE PAGE --------------------
+    function renderCompare() {
+      const selected = state.compareIds.map(id => state.centers.find(c => c.id === id)).filter(Boolean);
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="font-display font-extrabold text-3xl text-emeraldTeal">Side-by-Side Comparison</h1>
+              <p class="text-sm text-gray-600 mt-1">Compare up to 3 Kerala internship centers on stipends, rent, food, and university credits.</p>
+            </div>
+            <div class="flex gap-2">
+              ${selected.length > 0 ? `<button onclick="clearCompare()" class="px-4 py-2 rounded-xl border border-warmBorder bg-white text-sm font-semibold text-gray-700 hover:border-coral">Clear All</button>` : ''}
+              <button onclick="navigate('directory')" class="px-4 py-2 rounded-xl bg-emeraldTeal text-white text-sm font-semibold hover:bg-emeraldDark">+ Add Centers</button>
+            </div>
+          </div>
+
+          ${selected.length === 0 ? `
+            <div class="bg-white border border-warmBorder rounded-2xl p-14 text-center">
+              <div class="w-14 h-14 rounded-2xl bg-emeraldTeal/10 text-emeraldTeal flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="scale" class="w-7 h-7"></i>
+              </div>
+              <h2 class="font-display font-bold text-xl text-emeraldTeal">No centers selected to compare</h2>
+              <p class="text-sm text-gray-600 mt-1 max-w-md mx-auto">Head over to the Explore Directory and tick the <strong>Compare</strong> checkbox on up to 3 internship centers.</p>
+              <button onclick="navigate('directory')" class="mt-5 px-6 py-3 rounded-xl bg-coral hover:bg-coralDark text-white font-display font-bold text-sm">Browse Directory</button>
+            </div>
+          ` : `
+            <div class="bg-white border border-warmBorder rounded-2xl overflow-hidden shadow-xs">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm border-collapse min-w-[680px]">
+                  <thead>
+                    <tr class="bg-emeraldTeal text-white">
+                      <th class="p-4 w-48 font-display font-bold text-xs uppercase tracking-wider">Feature</th>
+                      ${selected.map(c => `
+                        <th class="p-4 align-top">
+                          <div class="flex items-start justify-between gap-2">
+                            <div>
+                              <button onclick="navigate('detail','${c.id}')" class="font-display font-bold text-base hover:underline text-left">${c.name}</button>
+                              <p class="text-xs text-white/75 font-normal mt-0.5">${c.district}</p>
+                            </div>
+                            <button onclick="toggleCompare('${c.id}')" class="text-white/70 hover:text-white font-bold text-lg leading-none" title="Remove">&times;</button>
+                          </div>
+                        </th>
+                      `).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-warmBorder">
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">Verified Status</td>
+                      ${selected.map(c => `<td class="p-4">${c.verified ? renderVerifiedBadge(c) : '<span class="text-xs text-gray-500">Standard Listing</span>'}</td>`).join('')}
+                    </tr>
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">Compensation</td>
+                      ${selected.map(c => `<td class="p-4">${renderCompensationBadge(c)}</td>`).join('')}
+                    </tr>
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">Rating Breakdown</td>
+                      ${selected.map(c => `<td class="p-4">
+                        <div class="font-bold text-emeraldTeal">${c.rating.toFixed(1)} ★ <span class="text-xs text-gray-500 font-normal">(${c.reviewCount} reviews)</span></div>
+                        <div class="text-xs text-gray-600 mt-1">Mentor: ${c.breakdown?.mentorship || c.rating} • Facility: ${c.breakdown?.facilities || c.rating}</div>
+                      </td>`).join('')}
+                    </tr>
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">Eligible Streams</td>
+                      ${selected.map(c => `<td class="p-4"><div class="flex flex-wrap gap-1">${c.streams.map(s => `<span class="px-2 py-0.5 rounded bg-emeraldTeal/10 text-emeraldTeal text-xs font-medium">${s}</span>`).join('')}</div></td>`).join('')}
+                    </tr>
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">Hostel / PG & Est. Rent</td>
+                      ${selected.map(c => `<td class="p-4"><strong class="text-gray-900">${c.stayType}</strong><div class="text-xs text-gray-600 mt-0.5">${c.stayCost} • ${c.stayDistance}</div></td>`).join('')}
+                    </tr>
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">Food / Canteen</td>
+                      ${selected.map(c => `<td class="p-4"><strong class="text-gray-900">${c.foodType}</strong><div class="text-xs text-gray-600 mt-0.5">${c.foodCost}</div></td>`).join('')}
+                    </tr>
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">University Credits</td>
+                      ${selected.map(c => `<td class="p-4 text-xs text-gray-800 font-medium">${(c.universities || ['KTU', 'Calicut University']).join(', ')}</td>`).join('')}
+                    </tr>
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">Placement Assistance</td>
+                      ${selected.map(c => `<td class="p-4">${c.perks.includes('Placement assistance') ? '<span class="text-emeraldTeal font-bold text-xs">✓ Yes, Available</span>' : '<span class="text-gray-500 text-xs">Not listed</span>'}</td>`).join('')}
+                    </tr>
+                    <tr>
+                      <td class="p-4 font-bold text-gray-600 bg-alabaster/40">Action</td>
+                      ${selected.map(c => `<td class="p-4"><button onclick="navigate('detail','${c.id}','cost')" class="px-4 py-2 rounded-xl bg-coral hover:bg-coralDark text-white text-xs font-bold">Calculate Cost →</button></td>`).join('')}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    // -------------------- RENDER: STUDENT GUIDES & CREDIT HUB --------------------
+    const TEMPLATES = {
+      noc: {
+        filename: 'InternKerala_NOC_Template.txt',
+        content: `NO OBJECTION CERTIFICATE (NOC) FOR INTERNSHIP\n\nDate: __/__/2026\nTo,\nThe HR / Internship Coordinator,\n[Company Name, District, Kerala]\n\nSubject: Request for Internship Permission (KTU / Calicut / MG / Kannur University)\n\nRespected Sir/Madam,\n\nThis is to certify that Mr./Ms. [Student Name], Register No. [University Reg No], is a bonafide student of [Semester & Course, e.g., S6 BCA / S7 B.Tech] at [College Name]. Our department has no objection to him/her undergoing a [Duration]-month internship at your esteemed organization from [Start Date] to [End Date].\n\nHead of Department Signature & Seal:\n____________________\n[Name, Department, College]`
+      },
+      log: {
+        filename: 'InternKerala_Completion_Log.txt',
+        content: `INTERNSHIP DAILY / WEEKLY COMPLETION LOG\n\nStudent Name: [Your Name] | Reg No: [Reg No]\nCenter Name: [Company Name, District]\nMentor Name: [Mentor Name]\n\nWeek 1:\n- Tasks Completed:\n- Skills/Tools Learned:\n- Mentor Remarks & Signature:\n\nWeek 2:\n- Tasks Completed:\n- Skills/Tools Learned:\n- Mentor Remarks & Signature:\n\n(Repeat for Weeks 3–12 for final University Credit Submission)`
+      }
+    };
+
+    function downloadTemplate(key) {
+      const tpl = TEMPLATES[key];
+      if (!tpl) return;
+      const blob = new Blob([tpl.content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = tpl.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${tpl.filename}`);
+    }
+
+    function renderGuides() {
+      const hubGuides = {
+        kochi: {
+          title: 'Kakkanad (Infopark Kochi)',
+          pgRent: '₹5,500 – ₹7,500/mo',
+          commute: 'Direct Kochi Metro to Edappally/Aluva + Feeder Buses to Infopark Gate 1 & 2. Frequent KSRTC AC low-floor buses.',
+          food: 'Budget Kerala messes near Kusumagiri & Rajagiri Road (₹60–₹80/meal). Inside campus food courts offer ₹90–₹140 meals.',
+          tip: 'Ask for PG options along Seaport–Airport Road for the shortest morning commute.'
+        },
+        tvm: {
+          title: 'Kazhakkoottam (Technopark Trivandrum)',
+          pgRent: '₹5,000 – ₹7,500/mo',
+          commute: 'Kazhakkoottam Railway Station is 1.5 km away. Frequent KSRTC City Circular buses connect Phase 1 & Phase 3.',
+          food: 'Tons of affordable student eateries near Kazhakkoottam Junction and Kulathoor. Technopark Phase 1 food court has budget combos.',
+          tip: 'Choose a PG near Phase 3 or Kulathoor if your office is inside Ganga/Yamuna buildings.'
+        },
+        kozhikode: {
+          title: 'Cyberpark (Kozhikode)',
+          pgRent: '₹4,000 – ₹5,500/mo',
+          commute: 'Located on the Bypass near Palazhi. Direct city buses from Mavoor Road & Thondayad Junction.',
+          food: 'Affordable Malabar messes right outside the UL Cyberpark gate (₹50–₹80/meal) plus cafes inside HiLITE Mall nearby.',
+          tip: 'Kozhikode has some of the lowest PG rents among Kerala’s major IT parks.'
+        }
+      };
+      const hg = hubGuides[state.activeHubGuide];
+
+      return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in space-y-10">
+          <div>
+            <h1 class="font-display font-extrabold text-3xl text-emeraldTeal">Student Guides & University Credit Hub</h1>
+            <p class="text-sm text-gray-600 mt-1">Everything you need for KTU, Calicut, MG & Kannur University internships, plus living guides for Kerala hubs.</p>
+          </div>
+
+          <!-- Downloadable Templates -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-emeraldTeal/10 text-emeraldTeal flex items-center justify-center mb-3"><i data-lucide="file-check" class="w-5 h-5"></i></div>
+                <h2 class="font-display font-bold text-lg text-emeraldTeal">Internship Request / NOC Letter</h2>
+                <p class="text-sm text-gray-600 mt-1">Ready-to-edit NOC format accepted by KTU, Calicut University, MG University, and Kannur University departments.</p>
+              </div>
+              <button onclick="downloadTemplate('noc')" class="w-full py-2.5 rounded-xl bg-coral hover:bg-coralDark text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i> Download NOC Template (.txt)
+              </button>
+            </div>
+
+            <div class="bg-white border border-warmBorder rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-emeraldTeal/10 text-emeraldTeal flex items-center justify-center mb-3"><i data-lucide="notebook-pen" class="w-5 h-5"></i></div>
+                <h2 class="font-display font-bold text-lg text-emeraldTeal">Internship Completion Log Template</h2>
+                <p class="text-sm text-gray-600 mt-1">Track weekly tasks, technologies used, and mentor sign-offs to submit smoothly with your final project report.</p>
+              </div>
+              <button onclick="downloadTemplate('log')" class="w-full py-2.5 rounded-xl bg-emeraldTeal hover:bg-emeraldDark text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i> Download Log Template (.txt)
+              </button>
+            </div>
+          </div>
+
+          <!-- Hub Living Guides -->
+          <div class="bg-white border border-warmBorder rounded-2xl p-6 sm:p-8">
+            <h2 class="font-display font-bold text-2xl text-emeraldTeal mb-4">Kerala Hub Living Guides</h2>
+            <div class="flex flex-wrap gap-2 mb-6">
+              ${[
+                { id: 'kochi', label: 'Kakkanad (Infopark Kochi)' },
+                { id: 'tvm', label: 'Kazhakkoottam (Technopark)' },
+                { id: 'kozhikode', label: 'Kozhikode (Cyberpark)' }
+              ].map(h => `
+                <button onclick="state.activeHubGuide='${h.id}'; render();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${state.activeHubGuide === h.id ? 'bg-emeraldTeal text-white' : 'bg-alabaster text-gray-700 hover:bg-warmBorder'}">${h.label}</button>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-alabaster/70 border border-warmBorder">
+                <div class="flex items-center gap-2 text-emeraldTeal font-bold text-sm mb-1"><i data-lucide="bed-double" class="w-4 h-4"></i> Typical PG Rent</div>
+                <p class="font-display font-bold text-lg text-gray-900">${hg.pgRent}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-alabaster/70 border border-warmBorder md:col-span-2">
+                <div class="flex items-center gap-2 text-emeraldTeal font-bold text-sm mb-1"><i data-lucide="bus" class="w-4 h-4"></i> Bus / KSRTC / Metro Connectivity</div>
+                <p class="text-sm text-gray-700">${hg.commute}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-alabaster/70 border border-warmBorder md:col-span-2">
+                <div class="flex items-center gap-2 text-emeraldTeal font-bold text-sm mb-1"><i data-lucide="utensils" class="w-4 h-4"></i> Mess & Budget Food Spots</div>
+                <p class="text-sm text-gray-700">${hg.food}</p>
+              </div>
+              <div class="p-4 rounded-xl bg-coral/10 border border-coral/25">
+                <div class="flex items-center gap-2 text-coral font-bold text-sm mb-1"><i data-lucide="lightbulb" class="w-4 h-4"></i> Student Tip</div>
+                <p class="text-xs sm:text-sm text-gray-800">${hg.tip}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paid vs Unpaid vs Fee-Based Checklist -->
+          <div class="bg-white border border-warmBorder rounded-2xl p-6 sm:p-8">
+            <h2 class="font-display font-bold text-2xl text-emeraldTeal mb-4">Paid vs. Unpaid vs. Fee-Based: Safety Checklist</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm">
+              <div class="p-4 rounded-xl border border-coral/30 bg-coral/5">
+                <h3 class="font-bold text-coral mb-2">Paid Stipend</h3>
+                <ul class="space-y-1.5 text-gray-700 list-disc pl-4">
+                  <li>Confirm exact monthly payout date in your offer letter.</li>
+                  <li>Verify if the stipend is performance-based or fixed.</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl border border-emeraldTeal/30 bg-emeraldTeal/5">
+                <h3 class="font-bold text-emeraldTeal mb-2">Unpaid (Free)</h3>
+                <ul class="space-y-1.5 text-gray-700 list-disc pl-4">
+                  <li>Ensure ₹0 registration, certificate, or exam fees are charged.</li>
+                  <li>Look for real project mentorship and portfolio outcomes.</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl border border-amber-300 bg-amber-50/70">
+                <h3 class="font-bold text-amber-800 mb-2">Fee-Based Red Flags</h3>
+                <ul class="space-y-1.5 text-gray-700 list-disc pl-4">
+                  <li>Avoid centers that promise "100% job guarantee" without proof.</li>
+                  <li>Always ask to speak with 2 past alumni before paying.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------- RENDER: MY SHORTLIST & APPLICATION TRACKER --------------------
+    function updateShortlistStatus(centerId, status) {
+      if (!state.shortlist[centerId]) return;
+      state.shortlist[centerId].status = status;
+      state.shortlist[centerId].updatedAt = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      saveShortlist();
+      render();
+    }
+
+    function updateShortlistNote(centerId, notes) {
+      if (!state.shortlist[centerId]) return;
+      state.shortlist[centerId].notes = notes;
+      state.shortlist[centerId].updatedAt = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      saveShortlist();
+    }
+
+    function renderShortlist() {
+      const ids = Object.keys(state.shortlist);
+      const items = ids.map(id => ({ center: state.centers.find(c => c.id === id), meta: state.shortlist[id] })).filter(x => x.center);
+
+      const statusCounts = {};
+      TRACKER_STATUSES.forEach(st => statusCounts[st] = 0);
+      items.forEach(x => { statusCounts[x.meta.status] = (statusCounts[x.meta.status] || 0) + 1; });
+
+      return `
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 class="font-display font-extrabold text-3xl text-emeraldTeal">My Shortlist & Application Tracker</h1>
+              <p class="text-sm text-gray-600 mt-1">Track your enquiry status and save personal notes automatically in your browser.</p>
+            </div>
+            <button onclick="navigate('directory')" class="px-4 py-2 rounded-xl bg-emeraldTeal text-white text-sm font-semibold hover:bg-emeraldDark">+ Explore More</button>
+          </div>
+
+          <!-- Status Summary Bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-7">
+            ${TRACKER_STATUSES.map(st => `
+              <div class="bg-white border border-warmBorder rounded-2xl p-4 text-center">
+                <span class="block font-display font-extrabold text-2xl ${st === 'Selected' ? 'text-emeraldTeal' : (st === 'Interview Scheduled' ? 'text-coral' : 'text-gray-800')}">${statusCounts[st]}</span>
+                <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wide">${st}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          ${items.length === 0 ? `
+            <div class="bg-white border border-warmBorder rounded-2xl p-14 text-center">
+              <div class="w-14 h-14 rounded-2xl bg-coral/10 text-coral flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="bookmark" class="w-7 h-7"></i>
+              </div>
+              <h2 class="font-display font-bold text-xl text-emeraldTeal">Your shortlist is empty</h2>
+              <p class="text-sm text-gray-600 mt-1">Click the bookmark icon on any internship center to start tracking your applications.</p>
+              <button onclick="navigate('directory')" class="mt-5 px-6 py-3 rounded-xl bg-coral hover:bg-coralDark text-white font-display font-bold text-sm">Browse Directory</button>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${items.map(({ center: c, meta }) => `
+                <div class="bg-white border border-warmBorder rounded-2xl p-5 flex flex-col lg:flex-row gap-5 justify-between">
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                      ${renderVerifiedBadge(c)}
+                      ${renderCompensationBadge(c)}
+                      <span class="text-xs text-gray-400">Updated: ${meta.updatedAt}</span>
+                    </div>
+                    <button onclick="navigate('detail','${c.id}')" class="font-display font-bold text-lg text-emeraldTeal hover:underline text-left">${c.name}</button>
+                    <p class="text-xs text-gray-600 mt-0.5">${c.hub} • ${c.district}</p>
+
+                    <div class="mt-4">
+                      <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Personal Notes (auto-saved)</label>
+                      <textarea rows="2" oninput="updateShortlistNote('${c.id}', this.value)" placeholder="e.g., Asked about May batch, waiting for hostel confirmation..." class="w-full px-3 py-2 rounded-xl border border-warmBorder bg-alabaster/40 text-sm outline-none focus:border-emeraldTeal">${meta.notes || ''}</textarea>
+                    </div>
+                  </div>
+
+                  <div class="lg:w-64 flex flex-col justify-between gap-3 lg:border-l lg:border-warmBorder lg:pl-5">
+                    <div>
+                      <label class="block text-[11px] font-bold uppercase text-gray-500 mb-1">Application Status</label>
+                      <select onchange="updateShortlistStatus('${c.id}', this.value)" class="w-full px-3 py-2.5 rounded-xl border border-warmBorder bg-white text-sm font-semibold text-emeraldTeal outline-none focus:border-emeraldTeal">
+                        ${TRACKER_STATUSES.map(st => `<option value="${st}" ${meta.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div class="flex gap-2">
+                      <button onclick="navigate('detail','${c.id}')" class="flex-1 py-2 rounded-xl bg-emeraldTeal text-white text-xs font-bold hover:bg-emeraldDark">Open</button>
+                      <button onclick="toggleSave('${c.id}')" class="px-3 py-2 rounded-xl border border-warmBorder text-xs font-semibold text-gray-600 hover:text-coral hover:border-coral">Remove</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    // -------------------- RENDER: LIST YOUR CENTER FORM --------------------
+    function renderSubmit() {
+      const d = state.submitDraft;
+      const step = state.submitStep;
+      return `
+        <section class="max-w-3xl mx-auto px-4 sm:px-6 py-10 fade-in">
+          <div class="text-center mb-8">
+            <h1 class="font-display font-extrabold text-3xl text-emeraldTeal">List Your Internship Center</h1>
+            <p class="text-sm text-gray-600 mt-1">Help Kerala students discover your programs with transparent stipend, food, and stay details.</p>
+          </div>
+          <div class="flex items-center justify-between mb-6 px-2">
+            ${[1, 2, 3, 4].map(n => `
+              <div class="flex items-center ${n < 4 ? 'flex-1' : ''}">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${step >= n ? 'bg-emeraldTeal text-white' : 'bg-white border border-warmBorder text-gray-400'}">${n}</div>
+                ${n < 4 ? `<div class="h-1 flex-1 mx-2 rounded-full ${step > n ? 'bg-emeraldTeal' : 'bg-warmBorder'}"></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+          <div class="bg-white border border-warmBorder rounded-2xl p-6 sm:p-8 shadow-xs">
+            ${step === 1 ? `
+              <h2 class="font-display font-bold text-lg text-emeraldTeal mb-4">Step 1: Basic Info & District</h2>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-gray-600 mb-1">Company / Center Name *</label>
+                  <input type="text" value="${d.name}" oninput="state.submitDraft.name=this.value" placeholder="e.g., Malabar Tech Hub" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">District</label>
+                    <select onchange="state.submitDraft.district=this.value" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm bg-white outline-none focus:border-emeraldTeal">
+                      ${KERALA_DISTRICTS.map(dist => `<option value="${dist}" ${d.district === dist ? 'selected' : ''}>${dist}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Hub / Area *</label>
+                    <input type="text" value="${d.hub}" oninput="state.submitDraft.hub=this.value" placeholder="e.g., Infopark Phase 2" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-600 mb-1">Full Address</label>
+                  <input type="text" value="${d.address}" oninput="state.submitDraft.address=this.value" placeholder="Building, Street, Pin code" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-600 mb-1">Short Overview</label>
+                  <textarea rows="3" oninput="state.submitDraft.overview=this.value" placeholder="Describe your internship culture and technologies..." class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal">${d.overview}</textarea>
+                </div>
+              </div>
+            ` : step === 2 ? `
+              <h2 class="font-display font-bold text-lg text-emeraldTeal mb-4">Step 2: Streams & Compensation</h2>
+              <div class="space-y-5">
+                <div>
+                  <label class="block text-xs font-bold text-gray-600 mb-2">Eligible Academic Streams</label>
+                  <div class="flex flex-wrap gap-2">
+                    ${ALL_STREAMS.map(s => {
+                      const active = d.streams.includes(s);
+                      return `<button type="button" onclick="toggleDraftStream('${s}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${active ? 'bg-emeraldTeal text-white border-emeraldTeal' : 'bg-alabaster/60 text-gray-700 border-warmBorder'}">${s}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-600 mb-1">Compensation Type</label>
+                  <select onchange="state.submitDraft.compensationType=this.value; render();" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm bg-white outline-none focus:border-emeraldTeal">
+                    ${COMPENSATION_TYPES.map(t => `<option value="${t}" ${d.compensationType === t ? 'selected' : ''}>${t}</option>`).join('')}
+                  </select>
+                </div>
+                ${d.compensationType === 'Paid Stipend' ? `
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Monthly Stipend Range (₹)</label>
+                    <input type="text" value="${d.stipendLabel}" oninput="state.submitDraft.stipendLabel=this.value" placeholder="e.g., ₹8,000–₹12,000/mo" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                  </div>
+                ` : d.compensationType === 'Fee-Based Training + Internship' ? `
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Training Fee Amount (₹)</label>
+                    <input type="text" value="${d.feeLabel}" oninput="state.submitDraft.feeLabel=this.value" placeholder="e.g., ₹15,000 one-time" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                  </div>
+                ` : ''}
+              </div>
+            ` : step === 3 ? `
+              <h2 class="font-display font-bold text-lg text-emeraldTeal mb-4">Step 3: Food, Stay & Perks</h2>
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Accommodation / Stay</label>
+                    <select onchange="state.submitDraft.stayType=this.value" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm bg-white outline-none focus:border-emeraldTeal">
+                      <option value="Hostel available" ${d.stayType === 'Hostel available' ? 'selected' : ''}>Hostel available</option>
+                      <option value="PG tie-ups nearby" ${d.stayType === 'PG tie-ups nearby' ? 'selected' : ''}>PG tie-ups nearby</option>
+                      <option value="No stay provided" ${d.stayType === 'No stay provided' ? 'selected' : ''}>No stay provided</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Approx. Stay Cost (₹/mo)</label>
+                    <input type="text" value="${d.stayCost}" oninput="state.submitDraft.stayCost=this.value" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Food / Canteen</label>
+                    <select onchange="state.submitDraft.foodType=this.value" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm bg-white outline-none focus:border-emeraldTeal">
+                      <option value="Free lunch & tea" ${d.foodType === 'Free lunch & tea' ? 'selected' : ''}>Free lunch & tea</option>
+                      <option value="Paid cafeteria on-site" ${d.foodType === 'Paid cafeteria on-site' ? 'selected' : ''}>Paid cafeteria on-site</option>
+                      <option value="Nearby mess/eateries" ${d.foodType === 'Nearby mess/eateries' ? 'selected' : ''}>Nearby mess/eateries</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Approx. Meal Cost</label>
+                    <input type="text" value="${d.foodCost}" oninput="state.submitDraft.foodCost=this.value" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <h2 class="font-display font-bold text-lg text-emeraldTeal mb-4">Step 4: Primary Track & Publish</h2>
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Featured Track Role</label>
+                    <input type="text" value="${d.trackRole}" oninput="state.submitDraft.trackRole=this.value" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-gray-600 mb-1">Duration</label>
+                    <input type="text" value="${d.trackDuration}" oninput="state.submitDraft.trackDuration=this.value" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-alabaster border border-warmBorder text-sm">
+                  <p class="font-bold text-emeraldTeal">${d.name || 'Your Center Name'}</p>
+                  <p class="text-xs text-gray-600">${d.hub || 'Hub'} • ${d.district}</p>
+                  <p class="text-xs font-semibold text-coral mt-1">${d.compensationType} ${d.compensationType === 'Paid Stipend' ? d.stipendLabel : d.feeLabel}</p>
+                </div>
+              </div>
+            `}
+            <div class="flex items-center justify-between mt-8 pt-5 border-t border-warmBorder">
+              <button onclick="if(state.submitStep>1){state.submitStep--;render();}" class="px-4 py-2.5 rounded-xl border border-warmBorder text-sm font-semibold text-gray-700 ${step === 1 ? 'invisible' : ''}">← Previous</button>
+              ${step < 4 ? `
+                <button onclick="state.submitStep++; render();" class="px-6 py-2.5 rounded-xl bg-emeraldTeal hover:bg-emeraldDark text-white text-sm font-bold transition-colors">Next Step →</button>
+              ` : `
+                <button onclick="publishNewCenter()" class="px-6 py-2.5 rounded-xl bg-coral hover:bg-coralDark text-white text-sm font-bold shadow-sm transition-colors">Publish to Directory</button>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleDraftStream(s) {
+      const arr = state.submitDraft.streams;
+      const idx = arr.indexOf(s);
+      if (idx > -1) arr.splice(idx, 1);
+      else arr.push(s);
+      render();
+    }
+
+    function publishNewCenter() {
+      const d = state.submitDraft;
+      if (!d.name.trim()) {
+        showToast('Please enter a center name in Step 1');
+        state.submitStep = 1;
+        render();
+        return;
+      }
+      const newCenter = {
+        id: 'center-' + Date.now(),
+        name: d.name.trim(),
+        district: d.district,
+        hub: d.hub.trim() || d.district,
+        address: d.address.trim() || `${d.hub}, ${d.district}, Kerala`,
+        hours: d.hours,
+        phone: d.phone || '+91 98470 00000',
+        verified: false,
+        streams: d.streams.length ? d.streams : ['BCA / MCA'],
+        compensationType: d.compensationType,
+        stipendLabel: d.compensationType === 'Paid Stipend' ? d.stipendLabel : (d.compensationType === 'Unpaid (Free)' ? 'Unpaid (Free)' : ''),
+        stipendAvg: d.compensationType === 'Paid Stipend' ? 10000 : 0,
+        stipendMax: d.compensationType === 'Paid Stipend' ? 12000 : 0,
+        feeLabel: d.compensationType === 'Fee-Based Training + Internship' ? d.feeLabel : '',
+        feeMonthly: 0,
+        stayType: d.stayType,
+        stayCost: d.stayCost,
+        stayCostNum: d.stayType === 'No stay provided' ? 0 : 4500,
+        stayDistance: d.stayDistance,
+        foodType: d.foodType,
+        foodCost: d.foodCost,
+        foodCostNum: d.foodType.toLowerCase().includes('free') ? 0 : 2500,
+        foodDetails: 'Listed by institute admin.',
+        perks: ['Wi-Fi', 'Certificate', 'Placement assistance'],
+        universities: ['KTU', 'Calicut University'],
+        rating: 5.0,
+        reviewCount: 1,
+        breakdown: { mentorship: 5.0, facilities: 5.0, culture: 5.0 },
+        overview: d.overview.trim() || 'Newly listed internship center in Kerala offering practical industry training.',
+        tracks: [{ role: d.trackRole, stream: d.streams[0] || 'BCA / MCA', duration: d.trackDuration, mode: d.trackMode, pay: d.compensationType === 'Paid Stipend' ? d.stipendLabel : (d.feeLabel || 'Unpaid (Free)') }],
+        reviews: [{ author: 'Community Listing', stream: 'Admin', rating: 5, date: 'Just now', verifiedFacilities: true, comment: 'Listing added via InternKerala portal.' }],
+        qas: []
+      };
+      state.centers.unshift(newCenter);
+      saveCenters();
+      state.submitStep = 1;
+      showToast('Center published to live directory!');
+      navigate('detail', newCenter.id);
+    }
+
+    // -------------------- MODALS --------------------
+    function openEnquiryModal(centerId) {
+      const c = state.centers.find(x => x.id === centerId);
+      const modal = document.getElementById('modal-content');
+      modal.innerHTML = `
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-xl text-emeraldTeal">Apply / Enquire</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 text-xl font-bold">&times;</button>
+          </div>
+          <p class="text-sm text-gray-600 mb-4">Send a quick inquiry to <strong>${c.name}</strong> (${c.district}).</p>
+          <form onsubmit="event.preventDefault(); closeModal(); showToast('Enquiry sent to ${c.name}!');" class="space-y-3">
+            <input required type="text" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+            <input required type="tel" placeholder="WhatsApp / Mobile Number" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+            <select class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm bg-white outline-none focus:border-emeraldTeal">
+              ${c.streams.map(s => `<option>${s}</option>`).join('')}
+            </select>
+            <textarea rows="2" placeholder="Preferred start month or question..." class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal"></textarea>
+            <button type="submit" class="w-full py-3 rounded-xl bg-coral hover:bg-coralDark text-white font-display font-bold text-sm transition-colors">Send Enquiry</button>
+          </form>
+        </div>
+      `;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function openReviewModal(centerId) {
+      const c = state.centers.find(x => x.id === centerId);
+      const modal = document.getElementById('modal-content');
+      modal.innerHTML = `
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-xl text-emeraldTeal">Write a Review</h3>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-gray-700 text-xl font-bold">&times;</button>
+          </div>
+          <form onsubmit="submitReview(event, '${c.id}')" class="space-y-3">
+            <input id="rev-author" required type="text" placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+            <input id="rev-stream" required type="text" placeholder="Course & College (e.g., BCA, Calicut Univ.)" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal" />
+            <select id="rev-rating" class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm bg-white outline-none focus:border-emeraldTeal">
+              <option value="5">5 Stars — Excellent</option>
+              <option value="4">4 Stars — Very Good</option>
+              <option value="3">3 Stars — Average</option>
+              <option value="2">2 Stars — Below Average</option>
+              <option value="1">1 Star — Poor</option>
+            </select>
+            <textarea id="rev-comment" required rows="3" placeholder="Share your experience with mentorship, stipend, food & stay..." class="w-full px-3.5 py-2.5 rounded-xl border border-warmBorder text-sm outline-none focus:border-emeraldTeal"></textarea>
+            <label class="flex items-center gap-2 text-xs text-gray-700 cursor-pointer">
+              <input id="rev-verified" type="checkbox" checked class="accent-emeraldTeal" />
+              <span>I confirm the food & stay details listed above are accurate</span>
+            </label>
+            <button type="submit" class="w-full py-3 rounded-xl bg-coral hover:bg-coralDark text-white font-display font-bold text-sm transition-colors">Submit Review</button>
+          </form>
+        </div>
+      `;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+
+    function submitReview(e, centerId) {
+      e.preventDefault();
+      const c = state.centers.find(x => x.id === centerId);
+      const author = document.getElementById('rev-author').value.trim();
+      const stream = document.getElementById('rev-stream').value.trim();
+      const rating = parseInt(document.getElementById('rev-rating').value, 10);
+      const comment = document.getElementById('rev-comment').value.trim();
+      const verified = document.getElementById('rev-verified').checked;
+
+      c.reviews.unshift({ author, stream, rating, date: 'Just now', verifiedFacilities: verified, comment });
+      const total = c.rating * c.reviewCount + rating;
+      c.reviewCount += 1;
+      c.rating = total / c.reviewCount;
+      saveCenters();
+      closeModal();
+      showToast('Thank you! Your review has been published.');
+      render();
+    }
+
+    // -------------------- MAIN RENDER --------------------
+    function render() {
+      const root = document.getElementById('app-root');
+      if (state.view === 'home') root.innerHTML = renderHome();
+      else if (state.view === 'directory') root.innerHTML = renderDirectory();
+      else if (state.view === 'detail') root.innerHTML = renderDetail();
+      else if (state.view === 'compare') root.innerHTML = renderCompare();
+      else if (state.view === 'guides') root.innerHTML = renderGuides();
+      else if (state.view === 'shortlist') root.innerHTML = renderShortlist();
+      else if (state.view === 'submit') root.innerHTML = renderSubmit();
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === state.view) btn.classList.add('bg-white/20', 'font-bold');
+        else btn.classList.remove('bg-white/20', 'font-bold');
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      render();
+    });
+  </script>
+</body>
+</html>
